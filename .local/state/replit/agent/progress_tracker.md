@@ -17,3 +17,4 @@
 [x] 17. Fixed balance due not showing correctly on invoices - now uses stored balanceDue/amountPaid values instead of recalculating from empty payments array
 [x] 18. Fixed payment receipt data not showing properly - enrichment now fetches full payment data for customer receipts and matches invoices by both ID and invoice number, showing item details, invoice total, amount paid, and balance due correctly
 [x] 19. Installed missing cross-env package and verified application starts and runs correctly in Replit environment
+[x] 20. Migrated project to Replit environment - installed cross-env, verified app loads correctly on port 5000
