@@ -35,7 +35,11 @@ export default function VendorDashboard() {
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const res = await fetch("/api/vendor/dashboard", {
+        const url = user?.role === 'super_admin' && user?.selectedVendorId
+          ? `/api/vendor/dashboard?vendorId=${user.selectedVendorId}`
+          : "/api/vendor/dashboard";
+          
+        const res = await fetch(url, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok) {
@@ -49,7 +53,7 @@ export default function VendorDashboard() {
       }
     };
     fetchDashboard();
-  }, [token]);
+  }, [token, user?.selectedVendorId]);
 
   const statCards = [
     {

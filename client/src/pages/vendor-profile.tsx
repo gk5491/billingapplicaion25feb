@@ -84,6 +84,21 @@ export default function VendorProfilePage() {
     useEffect(() => {
         const fetchProfile = async () => {
             try {
+                // If super_admin has a selectedVendorId, use that instead of the "my profile" endpoint
+                if (user?.role === 'super_admin' && user?.selectedVendorId) {
+                    const res = await fetch(`/api/vendors/${user.selectedVendorId}`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.success && data.data) {
+                            setVendor(data.data.vendor || data.data);
+                        }
+                    }
+                    setIsFetchLoading(false);
+                    return;
+                }
+
                 const res = await fetch("/api/vendor/profile", {
                     headers: { Authorization: `Bearer ${token}` }
                 });
@@ -108,7 +123,7 @@ export default function VendorProfilePage() {
 
         if (token) fetchProfile();
         else setIsFetchLoading(false);
-    }, [token]);
+    }, [token, user?.selectedVendorId]);
 
     const fetchVendorData = async () => {
         if (!vendor?.id) return;

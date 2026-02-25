@@ -88,6 +88,21 @@ export default function CustomerProfilePage() {
     useEffect(() => {
         const fetchProfile = async () => {
             try {
+                // If super_admin has a selectedCustomerId, use that instead of the "my profile" endpoint
+                if (user?.role === 'super_admin' && user?.selectedCustomerId) {
+                    const res = await fetch(`/api/customers/${user.selectedCustomerId}`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.data) {
+                            setCustomer(data.data);
+                        }
+                    }
+                    setIsFetchLoading(false);
+                    return;
+                }
+
                 const res = await fetch("/api/flow/profile", {
                     headers: { Authorization: `Bearer ${token}` }
                 });
@@ -106,7 +121,7 @@ export default function CustomerProfilePage() {
 
         if (token) fetchProfile();
         else setIsFetchLoading(false);
-    }, [token]);
+    }, [token, user?.selectedCustomerId]);
 
     const fetchCustomerData = async () => {
         if (!customer?.id) return;
