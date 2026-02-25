@@ -221,7 +221,7 @@ const getActivityIcon = (action: string) => {
 
 
 export default function Invoices() {
-    const { token } = useAuthStore();
+    const { user, token } = useAuthStore();
     const [, setLocation] = useLocation();
     const { toast } = useToast();
     const [invoices, setInvoices] = useState<InvoiceListItem[]>([]);
@@ -306,6 +306,11 @@ export default function Invoices() {
     const { currentOrganization } = useOrganization();
 
     const filteredInvoices = getSortedInvoices(invoices.filter(invoice => {
+        // Filter by selected customer if viewing as customer
+        if (user?.role === 'super_admin' && user?.selectedCustomerId) {
+            if (invoice.customerId !== user.selectedCustomerId) return false;
+        }
+
         const matchesSearch =
             (invoice.invoiceNumber || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
             (invoice.customerName || '').toLowerCase().includes(searchTerm.toLowerCase());

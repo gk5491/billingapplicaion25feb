@@ -622,7 +622,7 @@ function SalesOrderDetailPanel({ order, branding, organization, onClose, onEdit,
 }
 
 export default function SalesOrdersPage() {
-  const { token } = useAuthStore();
+  const { user, token } = useAuthStore();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const { currentOrganization } = useOrganization();
@@ -1087,11 +1087,16 @@ export default function SalesOrdersPage() {
     "Amount": "total"
   };
 
-  const filteredOrders = sortOrders(applyFilter(salesOrders).filter(order =>
-    order.salesOrderNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    order.customerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    (order.referenceNumber && order.referenceNumber.toLowerCase().includes(searchTerm.toLowerCase()))
-  ));
+  const filteredOrders = sortOrders(applyFilter(salesOrders).filter(order => {
+    // Filter by selected customer if viewing as customer
+    if (user?.role === 'super_admin' && user?.selectedCustomerId) {
+      if ((order as any).customerId !== user.selectedCustomerId) return false;
+    }
+
+    return order.salesOrderNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      order.customerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (order.referenceNumber && order.referenceNumber.toLowerCase().includes(searchTerm.toLowerCase()));
+  }));
 
   const { currentPage, totalPages, totalItems, itemsPerPage, paginatedItems, goToPage } = usePagination(filteredOrders, 10);
 

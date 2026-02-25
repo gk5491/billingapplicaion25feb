@@ -1632,10 +1632,15 @@ export default function VendorsPage() {
     });
 
     const filteredVendors = useMemo(() => {
-        let filtered = vendors.filter(vendor =>
-            (vendor.displayName || vendor.name).toLowerCase().includes(searchTerm.toLowerCase()) ||
-            (vendor.email && vendor.email.toLowerCase().includes(searchTerm.toLowerCase()))
-        );
+        let filtered = vendors.filter(vendor => {
+            // Filter by selected vendor if viewing as vendor
+            if (user?.role === 'super_admin' && user?.selectedVendorId) {
+                if (vendor.id !== user.selectedVendorId) return false;
+            }
+
+            return (vendor.displayName || vendor.name).toLowerCase().includes(searchTerm.toLowerCase()) ||
+                (vendor.email && vendor.email.toLowerCase().includes(searchTerm.toLowerCase()));
+        });
 
         // Apply View Filters
         if (currentView === "active") {

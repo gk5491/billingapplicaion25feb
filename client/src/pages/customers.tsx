@@ -2284,10 +2284,15 @@ export default function CustomersPage() {
     last_modified: "id"
   };
 
-  const filteredCustomers = sortCustomers(applyFilter(customers).filter(customer =>
-    customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    (customer.email && customer.email.toLowerCase().includes(searchTerm.toLowerCase()))
-  ));
+  const filteredCustomers = sortCustomers(applyFilter(customers).filter(customer => {
+    // Filter by selected customer if viewing as customer
+    if (user?.role === 'super_admin' && user?.selectedCustomerId) {
+      if (customer.id !== user.selectedCustomerId) return false;
+    }
+
+    return customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (customer.email && customer.email.toLowerCase().includes(searchTerm.toLowerCase()));
+  }));
 
   const { currentPage, totalPages, totalItems, itemsPerPage, paginatedItems: rawPaginatedItems, goToPage } = usePagination<CustomerListItem>(filteredCustomers || [], 10);
   const paginatedCustomers = (rawPaginatedItems || []) as CustomerListItem[];

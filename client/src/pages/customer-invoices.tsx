@@ -70,7 +70,9 @@ export default function CustomerInvoicesPage() {
         fetchDetails();
     }, [selectedInvoice?.id, token]);
     const { data: invoicesData, isLoading } = useQuery({
-        queryKey: ["/api/invoices"],
+        queryKey: user?.role === 'super_admin' && user?.selectedCustomerId 
+            ? ["/api/invoices", { customerId: user.selectedCustomerId }]
+            : ["/api/invoices"],
         enabled: !!user?.id,
     });
 
@@ -81,7 +83,9 @@ export default function CustomerInvoicesPage() {
     const allInvoices = (invoicesData as any)?.data || [];
     const branding = (brandingData as any)?.data;
 
-    const invoices = allInvoices;
+    const invoices = user?.role === 'super_admin' && user?.selectedCustomerId
+        ? allInvoices.filter((inv: any) => inv.customerId === user.selectedCustomerId)
+        : allInvoices;
 
     // Simplified mutation removed as CustomerPaymentForm handles its own submission
     const handlePaymentSuccess = () => {

@@ -48,7 +48,7 @@ function SalesOrderDetailPanel({
   isAdmin: boolean;
   onRefresh: () => void;
 }) {
-  const { token } = useAuthStore();
+  const { user, token } = useAuthStore();
   const { toast } = useToast();
   const { data: branding } = useBranding();
   const { currentOrganization } = useOrganization();
@@ -269,15 +269,20 @@ function SalesOrderDetailPanel({
 }
 
 export default function CustomerSalesOrdersPage() {
-  const { token } = useAuthStore();
+  const { user, token } = useAuthStore();
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
   const { data: ordersResponse, isLoading, refetch } = useQuery<any>({
-    queryKey: ["/api/flow/my-sales-orders"],
+    queryKey: user?.role === 'super_admin' && user?.selectedCustomerId
+      ? ["/api/flow/my-sales-orders", { customerId: user.selectedCustomerId }]
+      : ["/api/flow/my-sales-orders"],
   });
 
-  const orders = ordersResponse?.data || [];
+  const allOrders = ordersResponse?.data || [];
+  const orders = user?.role === 'super_admin' && user?.selectedCustomerId
+    ? allOrders.filter((o: any) => o.customerId === user.selectedCustomerId)
+    : allOrders;
 
   const [selectedOrder, setSelectedOrder] = useState<any | null>(null);
 
