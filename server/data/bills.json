@@ -1,0 +1,1564 @@
+{
+  "bills": [
+    {
+      "id": "1771831138043",
+      "organizationId": "1",
+      "billNumber": "17",
+      "purchaseOrderId": "1771831091486",
+      "orderNumber": "PO-2025-0009",
+      "vendorId": "4",
+      "vendorName": "priyanka k",
+      "vendorAddress": {
+        "street1": "Kalwadi Phata",
+        "street2": "PCMC",
+        "city": "Pune",
+        "state": "[MH] - Maharashtra",
+        "pinCode": "41106",
+        "countryRegion": "India"
+      },
+      "billDate": "2026-02-23",
+      "dueDate": "2026-02-23",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "Bill for PO# PO-2025-0009",
+      "items": [
+        {
+          "id": "1",
+          "itemId": "1770351067854",
+          "itemName": "Laptop",
+          "description": "",
+          "account": "input_tax_credits",
+          "quantity": 11,
+          "rate": 15000,
+          "tax": "none",
+          "taxAmount": 0,
+          "amount": 165000
+        }
+      ],
+      "subTotal": 165000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 165000,
+      "amountPaid": 165000,
+      "balanceDue": 0,
+      "notes": "",
+      "attachments": [],
+      "status": "PAID",
+      "pdfTemplate": "Standard Template",
+      "createdAt": "2026-02-23T07:18:58.042Z",
+      "updatedAt": "2026-02-24T09:39:41.261Z",
+      "createdBy": "Admin User",
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-23T07:18:58.042Z",
+          "action": "created",
+          "description": "Bill created from Purchase Order PO# PO-2025-0009",
+          "user": "Admin User"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-23T07:19:04.437Z",
+          "action": "updated",
+          "description": "Bill updated. New total: ₹165000.00, Balance due: ₹165000.00",
+          "user": "Admin User"
+        },
+        {
+          "id": "3",
+          "timestamp": "2026-02-23T08:44:11.805Z",
+          "action": "payment",
+          "description": "Payment of ₹5,000 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "4",
+          "timestamp": "2026-02-23T08:47:07.117Z",
+          "action": "payment",
+          "description": "Payment of ₹1,60,000 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "1771909291729",
+          "timestamp": "2026-02-24T05:01:31.729Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt sent by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771911875548",
+          "timestamp": "2026-02-24T05:44:35.548Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt sent by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771925981264",
+          "timestamp": "2026-02-24T09:39:41.261Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Paid)",
+          "user": "Vendor"
+        }
+      ],
+      "tcsType": "TCS",
+      "tcsCategory": "none",
+      "tcsValue": 0,
+      "tdsValue": 0,
+      "tcsAmount": 0,
+      "tdsAmount": 0,
+      "paymentsRecorded": [
+        {
+          "paymentId": "direct-1771836251805",
+          "paymentNumber": "PM-00088",
+          "amount": 5000,
+          "date": "2026-02-23",
+          "mode": "Cash"
+        },
+        {
+          "paymentId": "direct-1771836427117",
+          "paymentNumber": "PM-00089",
+          "amount": 160000,
+          "date": "2026-02-23",
+          "mode": "Cash"
+        }
+      ],
+      "creditsApplied": [],
+      "paymentReceiptStatus": "Paid"
+    },
+    {
+      "id": "1770791906254",
+      "organizationId": "1",
+      "billNumber": "16",
+      "purchaseOrderId": "1770791894014",
+      "orderNumber": "PO-2025-0008",
+      "vendorId": "3",
+      "vendorName": "Ganesh K",
+      "vendorAddress": {
+        "street1": "mh12",
+        "street2": "pune",
+        "city": "pune",
+        "state": "[MH] - Maharashtra",
+        "pinCode": "72432",
+        "countryRegion": "India"
+      },
+      "billDate": "2026-02-11",
+      "dueDate": "2026-02-11",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "Bill for PO# PO-2025-0008",
+      "items": [
+        {
+          "id": "1",
+          "itemId": "1770714286345",
+          "itemName": "digital bharat ",
+          "description": "",
+          "account": "cost_of_goods",
+          "quantity": 1,
+          "rate": 17000,
+          "tax": "gst_18",
+          "taxAmount": 3060,
+          "amount": 20060
+        }
+      ],
+      "subTotal": 17000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 3060,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 20060,
+      "amountPaid": 2060,
+      "balanceDue": 18000,
+      "notes": "",
+      "attachments": [],
+      "status": "PARTIALLY_PAID",
+      "pdfTemplate": "Standard Template",
+      "createdAt": "2026-02-11T06:38:26.253Z",
+      "updatedAt": "2026-02-24T05:02:54.403Z",
+      "createdBy": "Admin User",
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-11T06:38:26.253Z",
+          "action": "created",
+          "description": "Bill created from Purchase Order PO# PO-2025-0008",
+          "user": "Admin User"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-11T06:38:31.125Z",
+          "action": "updated",
+          "description": "Bill updated. New total: ₹20060.00, Balance due: ₹20060.00",
+          "user": "Admin User"
+        },
+        {
+          "id": "3",
+          "timestamp": "2026-02-11T06:38:39.325Z",
+          "action": "payment",
+          "description": "Payment of ₹60 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "1770791936221",
+          "timestamp": "2026-02-11T06:38:56.219Z",
+          "action": "credit_applied",
+          "description": "Vendor Credit VC-00025 applied: ₹0",
+          "user": "Admin User"
+        },
+        {
+          "id": "5",
+          "timestamp": "2026-02-24T05:02:54.403Z",
+          "action": "payment",
+          "description": "Payment of ₹2,000 recorded",
+          "user": "Admin User"
+        }
+      ],
+      "tcsType": "TCS",
+      "tcsCategory": "none",
+      "tcsValue": 0,
+      "tdsValue": 0,
+      "tcsAmount": 0,
+      "tdsAmount": 0,
+      "paymentsRecorded": [
+        {
+          "paymentId": "direct-1770791919325",
+          "paymentNumber": "PM-00087",
+          "amount": 60,
+          "date": "2026-02-11",
+          "mode": "Cash"
+        },
+        {
+          "paymentId": "direct-1771909374403",
+          "paymentNumber": "PM-00090",
+          "amount": 2000,
+          "date": "2026-02-24",
+          "mode": "Cash"
+        }
+      ],
+      "creditsApplied": [
+        {
+          "creditId": "vc-1770791936220",
+          "creditNumber": "VC-00025",
+          "amount": 0,
+          "appliedDate": "2026-02-11"
+        }
+      ]
+    },
+    {
+      "id": "1770714311808",
+      "organizationId": "1",
+      "billNumber": "15",
+      "orderNumber": "",
+      "vendorId": "3",
+      "vendorName": "Ganesh K",
+      "vendorAddress": {
+        "street1": "mh12",
+        "street2": "pune",
+        "city": "pune",
+        "state": "[MH] - Maharashtra",
+        "pinCode": "72432",
+        "country": "India",
+        "gstin": ""
+      },
+      "billDate": "2026-02-10",
+      "dueDate": "2026-02-10",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "",
+      "items": [
+        {
+          "id": "1770714300860",
+          "itemName": "digital bharat ",
+          "description": "",
+          "account": "cost_of_goods",
+          "quantity": 2,
+          "rate": 17000,
+          "tax": "",
+          "taxAmount": 0,
+          "customerDetails": "none",
+          "amount": 34000
+        },
+        {
+          "id": "1770714477098",
+          "itemName": "Laptop",
+          "description": "",
+          "account": "input_tax_credits",
+          "quantity": 1,
+          "rate": 15000,
+          "tax": "",
+          "taxAmount": 0,
+          "customerDetails": "none",
+          "amount": 15000
+        }
+      ],
+      "subTotal": 49000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 49000,
+      "amountPaid": 34100,
+      "balanceDue": 14900,
+      "notes": "",
+      "attachments": [],
+      "status": "PARTIALLY_PAID",
+      "pdfTemplate": "Standard Template",
+      "journalEntries": [],
+      "createdAt": "2026-02-10T09:05:11.808Z",
+      "updatedAt": "2026-02-10T12:07:41.803Z",
+      "createdBy": "Admin User",
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-10T09:05:11.808Z",
+          "action": "created",
+          "description": "Bill created for ₹34,000",
+          "user": "Admin User"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-10T09:08:01.304Z",
+          "action": "updated",
+          "description": "Bill updated. New total: ₹49000.00, Balance due: ₹49000.00",
+          "user": "Admin User"
+        },
+        {
+          "id": "1770716798654",
+          "timestamp": "2026-02-10T09:46:38.646Z",
+          "action": "credit_applied",
+          "description": "Vendor Credit VC-00023 applied: ₹34000",
+          "user": "Admin User"
+        },
+        {
+          "id": "4",
+          "timestamp": "2026-02-10T12:07:41.803Z",
+          "action": "credit_applied",
+          "description": "Vendor Credit VC-00024 applied: ₹100.00",
+          "user": "Admin User"
+        }
+      ],
+      "tcsType": "TCS",
+      "tcsCategory": "none",
+      "tcsValue": 0,
+      "tdsValue": 0,
+      "purchaseOrderId": "",
+      "tcsAmount": 0,
+      "tdsAmount": 0,
+      "paymentsRecorded": [],
+      "creditsApplied": [
+        {
+          "creditId": "vc-1770716798650",
+          "creditNumber": "VC-00023",
+          "amount": 34000,
+          "appliedDate": "2026-02-10"
+        },
+        {
+          "creditId": "vc-1770725211887",
+          "creditNumber": "VC-00024",
+          "amount": 100,
+          "appliedDate": "2026-02-10"
+        }
+      ]
+    },
+    {
+      "id": "1770713010880",
+      "organizationId": "1",
+      "billNumber": "14",
+      "orderNumber": "",
+      "vendorId": "3",
+      "vendorName": "Ganesh K",
+      "vendorAddress": {
+        "street1": "mh12",
+        "street2": "pune",
+        "city": "pune",
+        "state": "[MH] - Maharashtra",
+        "pinCode": "72432",
+        "country": "India",
+        "gstin": ""
+      },
+      "billDate": "2026-02-10",
+      "dueDate": "2026-02-10",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "",
+      "items": [
+        {
+          "id": "1770713006804",
+          "itemName": "Laptop",
+          "description": "",
+          "account": "input_tax_credits",
+          "quantity": 1,
+          "rate": 15000,
+          "tax": "",
+          "taxAmount": 0,
+          "customerDetails": "none",
+          "amount": 15000
+        }
+      ],
+      "subTotal": 15000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 15000,
+      "amountPaid": 15000,
+      "balanceDue": 0,
+      "notes": "",
+      "attachments": [],
+      "status": "PAID",
+      "pdfTemplate": "Standard Template",
+      "journalEntries": [],
+      "createdAt": "2026-02-10T08:43:30.880Z",
+      "updatedAt": "2026-02-10T12:07:19.022Z",
+      "createdBy": "Admin User",
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-10T08:43:30.880Z",
+          "action": "created",
+          "description": "Bill created for ₹15,000",
+          "user": "Admin User"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-10T08:44:04.369Z",
+          "action": "payment",
+          "description": "Payment of ₹500 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "3",
+          "timestamp": "2026-02-10T08:52:58.844Z",
+          "action": "updated",
+          "description": "Bill updated. New total: ₹15000.00, Balance due: ₹14500.00",
+          "user": "Admin User"
+        },
+        {
+          "id": "4",
+          "timestamp": "2026-02-10T09:48:20.486Z",
+          "action": "credit_applied",
+          "description": "Vendor Credit VC-00023 applied: ₹500.00",
+          "user": "Admin User"
+        },
+        {
+          "id": "1770716946188",
+          "timestamp": "2026-02-10T09:49:06.188Z",
+          "action": "payment_voided",
+          "description": "Payment of ₹500 voided (PM-00085)",
+          "user": "System"
+        },
+        {
+          "id": "1770725211889",
+          "timestamp": "2026-02-10T12:06:51.886Z",
+          "action": "credit_applied",
+          "description": "Vendor Credit VC-00024 applied: ₹0",
+          "user": "Admin User"
+        },
+        {
+          "id": "7",
+          "timestamp": "2026-02-10T12:07:19.022Z",
+          "action": "credit_applied",
+          "description": "Vendor Credit VC-00024 applied: ₹14000.00",
+          "user": "Admin User"
+        }
+      ],
+      "paymentsRecorded": [
+        {
+          "paymentId": "direct-1770713044369",
+          "paymentNumber": "PM-00085",
+          "amount": 500,
+          "date": "2026-02-10",
+          "mode": "Cash"
+        }
+      ],
+      "tcsType": "TCS",
+      "tcsCategory": "none",
+      "tcsValue": 0,
+      "tdsValue": 0,
+      "purchaseOrderId": "",
+      "tcsAmount": 0,
+      "tdsAmount": 0,
+      "creditsApplied": [
+        {
+          "creditId": "vc-1770716798650",
+          "creditNumber": "VC-00023",
+          "amount": 500,
+          "appliedDate": "2026-02-10"
+        },
+        {
+          "creditId": "vc-1770725211887",
+          "creditNumber": "VC-00024",
+          "amount": 0,
+          "appliedDate": "2026-02-10"
+        },
+        {
+          "creditId": "vc-1770725211887",
+          "creditNumber": "VC-00024",
+          "amount": 14000,
+          "appliedDate": "2026-02-10"
+        }
+      ]
+    },
+    {
+      "id": "1770708567179",
+      "organizationId": "1",
+      "billNumber": "13",
+      "orderNumber": "",
+      "vendorId": "3",
+      "vendorName": "Ganesh K",
+      "vendorAddress": {
+        "street1": "mh12",
+        "street2": "pune",
+        "city": "pune",
+        "state": "[MH] - Maharashtra",
+        "pinCode": "72432",
+        "country": "India",
+        "gstin": ""
+      },
+      "billDate": "2026-02-10",
+      "dueDate": "2026-02-10",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "",
+      "items": [
+        {
+          "id": "1770708548891",
+          "itemName": "Tab",
+          "description": "ok",
+          "account": "input_tax_credits",
+          "quantity": 2,
+          "rate": 15000,
+          "tax": "",
+          "taxAmount": 0,
+          "customerDetails": "none",
+          "amount": 30000
+        },
+        {
+          "id": "1770708548966",
+          "itemName": "Tab",
+          "description": "ok",
+          "account": "input_tax_credits",
+          "quantity": 3,
+          "rate": 15000,
+          "tax": "",
+          "taxAmount": 0,
+          "customerDetails": "none",
+          "amount": 45000
+        }
+      ],
+      "subTotal": 75000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 75000,
+      "amountPaid": 75000,
+      "balanceDue": 0,
+      "notes": "",
+      "attachments": [],
+      "status": "PAID",
+      "pdfTemplate": "Standard Template",
+      "journalEntries": [],
+      "createdAt": "2026-02-10T07:29:27.179Z",
+      "updatedAt": "2026-02-10T08:50:46.909Z",
+      "createdBy": "Admin User",
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-10T07:29:27.179Z",
+          "action": "created",
+          "description": "Bill created for ₹75,000",
+          "user": "Admin User"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-10T08:50:46.909Z",
+          "action": "payment",
+          "description": "Payment of ₹75,000 recorded",
+          "user": "Admin User"
+        }
+      ],
+      "paymentsRecorded": [
+        {
+          "paymentId": "direct-1770713446909",
+          "paymentNumber": "PM-00086",
+          "amount": 75000,
+          "date": "2026-02-10",
+          "mode": "Cash"
+        }
+      ]
+    },
+    {
+      "id": "1770707589305",
+      "organizationId": "1",
+      "billNumber": "12",
+      "orderNumber": "",
+      "vendorId": "3",
+      "vendorName": "Ganesh K",
+      "vendorAddress": {
+        "street1": "mh12",
+        "street2": "pune",
+        "city": "pune",
+        "state": "[MH] - Maharashtra",
+        "pinCode": "72432",
+        "country": "India",
+        "gstin": ""
+      },
+      "billDate": "2026-02-10",
+      "dueDate": "2026-02-10",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "",
+      "items": [
+        {
+          "id": "1770707576978",
+          "itemName": "Tab",
+          "description": "ok",
+          "account": "input_tax_credits",
+          "quantity": 1,
+          "rate": 15000,
+          "tax": "",
+          "taxAmount": 0,
+          "customerDetails": "1",
+          "amount": 15000
+        }
+      ],
+      "subTotal": 15000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 15000,
+      "amountPaid": 15000,
+      "balanceDue": 0,
+      "notes": "",
+      "attachments": [],
+      "status": "PAID",
+      "pdfTemplate": "Standard Template",
+      "journalEntries": [],
+      "createdAt": "2026-02-10T07:13:09.305Z",
+      "updatedAt": "2026-02-10T07:29:59.617Z",
+      "createdBy": "Admin User",
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-10T07:13:09.305Z",
+          "action": "created",
+          "description": "Bill created for ₹15,000",
+          "user": "Admin User"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-10T07:13:45.990Z",
+          "action": "payment",
+          "description": "Payment of ₹5,000 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "3",
+          "timestamp": "2026-02-10T07:29:59.617Z",
+          "action": "payment",
+          "description": "Payment of ₹10,000 recorded",
+          "user": "Admin User"
+        }
+      ],
+      "paymentsRecorded": [
+        {
+          "paymentId": "direct-1770707625990",
+          "paymentNumber": "PM-00083",
+          "amount": 5000,
+          "date": "2026-02-10",
+          "mode": "Cash"
+        },
+        {
+          "paymentId": "direct-1770708599617",
+          "paymentNumber": "PM-00084",
+          "amount": 10000,
+          "date": "2026-02-10",
+          "mode": "Cash"
+        }
+      ]
+    },
+    {
+      "id": "1770632465879",
+      "organizationId": "1",
+      "billNumber": "11",
+      "orderNumber": "",
+      "vendorId": "1",
+      "vendorName": "Prajwal Kadam",
+      "vendorAddress": {
+        "street1": "Balewadi, Pune",
+        "street2": "Balewadi, Pune",
+        "city": "Pune",
+        "state": "[MH] - Maharashtra",
+        "pinCode": "413104",
+        "country": "India",
+        "gstin": ""
+      },
+      "billDate": "2026-02-09",
+      "dueDate": "2026-02-09",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "",
+      "items": [
+        {
+          "id": "1770632445943",
+          "itemName": "Tab",
+          "description": "ok",
+          "account": "input_tax_credits",
+          "quantity": 199.99,
+          "rate": 15000,
+          "tax": "",
+          "taxAmount": 0,
+          "customerDetails": "none",
+          "amount": 2999850
+        }
+      ],
+      "subTotal": 2999850,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 2999850,
+      "amountPaid": 133809,
+      "balanceDue": 2866041,
+      "notes": "",
+      "attachments": [],
+      "status": "PARTIALLY_PAID",
+      "pdfTemplate": "Standard Template",
+      "journalEntries": [],
+      "createdAt": "2026-02-09T10:21:05.879Z",
+      "updatedAt": "2026-02-09T10:22:32.698Z",
+      "createdBy": "Admin User",
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-09T10:21:05.879Z",
+          "action": "created",
+          "description": "Bill created for ₹29,99,850",
+          "user": "Admin User"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-09T10:22:32.698Z",
+          "action": "credit_applied",
+          "description": "Vendor Credit VC-00022 applied: ₹133809.00",
+          "user": "Admin User"
+        }
+      ],
+      "creditsApplied": [
+        {
+          "creditId": "vc-1770631834544",
+          "creditNumber": "VC-00022",
+          "amount": 133809,
+          "appliedDate": "2026-02-09"
+        }
+      ]
+    },
+    {
+      "id": "1771911762640",
+      "vendorId": "4",
+      "vendorName": "priyanka k",
+      "billNumber": "18",
+      "orderNumber": "PO-2025-0010",
+      "billDate": "2026-02-24",
+      "dueDate": "2026-02-24",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "Bill for Purchase Order #PO-2025-0010",
+      "notes": "",
+      "items": [
+        {
+          "id": "item-1771911892479-0",
+          "itemName": "phone",
+          "itemId": "1771395226932",
+          "description": "ajfa",
+          "account": "advance_tax",
+          "quantity": 1,
+          "rate": 25000,
+          "tax": "gst_18",
+          "taxAmount": 0,
+          "customerDetails": "none",
+          "amount": 25000,
+          "unit": "pcs",
+          "hsnSac": ""
+        }
+      ],
+      "subTotal": 25000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 0,
+      "tcsType": "TCS",
+      "tcsCategory": "none",
+      "tcsValue": 0,
+      "tdsValue": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 25000,
+      "purchaseOrderId": "1771910312648",
+      "selectedPurchaseOrderId": "1771910312648",
+      "attachments": [],
+      "tcsAmount": 0,
+      "tdsAmount": 0,
+      "balanceDue": 5000,
+      "status": "PARTIALLY_PAID",
+      "createdBy": "vendor",
+      "createdAt": "2026-02-24T05:42:42.640Z",
+      "updatedAt": "2026-02-24T11:07:18.060Z",
+      "paymentReceiptStatus": "Verified",
+      "activityLogs": [
+        {
+          "id": "1771911777621",
+          "timestamp": "2026-02-24T05:42:57.621Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt sent by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-24T05:45:09.532Z",
+          "action": "payment",
+          "description": "Payment of ₹15,000 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "3",
+          "timestamp": "2026-02-24T10:26:36.388Z",
+          "action": "payment",
+          "description": "Payment of ₹1,000 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "1771928856445",
+          "timestamp": "2026-02-24T10:27:36.442Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Paid)",
+          "user": "Vendor"
+        },
+        {
+          "id": "5",
+          "timestamp": "2026-02-24T10:30:12.983Z",
+          "action": "payment",
+          "description": "Payment of ₹4,000 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "1771931223360",
+          "timestamp": "2026-02-24T11:07:03.358Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771931223867",
+          "timestamp": "2026-02-24T11:07:03.866Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771931237561",
+          "timestamp": "2026-02-24T11:07:17.560Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771931238062",
+          "timestamp": "2026-02-24T11:07:18.060Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        }
+      ],
+      "paymentsRecorded": [
+        {
+          "paymentId": "direct-1771911909532",
+          "paymentNumber": "PM-00091",
+          "amount": 15000,
+          "date": "2026-02-24",
+          "mode": "Cash"
+        },
+        {
+          "paymentId": "direct-1771928796388",
+          "paymentNumber": "PM-00096",
+          "amount": 1000,
+          "date": "2026-02-24",
+          "mode": "Cash"
+        },
+        {
+          "paymentId": "direct-1771929012983",
+          "paymentNumber": "PM-00097",
+          "amount": 4000,
+          "date": "2026-02-24",
+          "mode": "Cash"
+        }
+      ],
+      "amountPaid": 20000
+    },
+    {
+      "id": "1771923179667",
+      "vendorId": "4",
+      "vendorName": "priyanka k",
+      "billNumber": "18",
+      "orderNumber": "PO-2025-0011",
+      "billDate": "2026-02-24",
+      "dueDate": "2026-02-24",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "Bill for Purchase Order #PO-2025-0011",
+      "notes": "",
+      "items": [
+        {
+          "id": "item-1771923136107-0",
+          "itemName": "Laptop",
+          "itemId": "1771911724472",
+          "description": "Laptop",
+          "account": "input_tax_credits",
+          "quantity": 10,
+          "rate": 110000,
+          "tax": "gst_18",
+          "taxAmount": 0,
+          "customerDetails": "none",
+          "amount": 1100000,
+          "availableQuantity": 10,
+          "unit": "pcs",
+          "hsnSac": ""
+        }
+      ],
+      "subTotal": 1100000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 0,
+      "tcsType": "TCS",
+      "tcsCategory": "none",
+      "tcsValue": 0,
+      "tdsValue": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 1100000,
+      "purchaseOrderId": "1771923120522",
+      "selectedPurchaseOrderId": "1771923120522",
+      "attachments": [],
+      "tcsAmount": 0,
+      "tdsAmount": 0,
+      "balanceDue": 0,
+      "status": "PAID",
+      "createdBy": "vendor",
+      "createdAt": "2026-02-24T08:52:59.667Z",
+      "updatedAt": "2026-02-24T10:10:46.127Z",
+      "paymentsRecorded": [
+        {
+          "paymentId": "direct-1771923271081",
+          "paymentNumber": "PM-00092",
+          "amount": 110,
+          "date": "2026-02-24",
+          "mode": "Cash"
+        },
+        {
+          "paymentId": "direct-1771923492276",
+          "paymentNumber": "PM-00093",
+          "amount": 99890,
+          "date": "2026-02-24",
+          "mode": "Cash"
+        },
+        {
+          "paymentId": "direct-1771926114544",
+          "paymentNumber": "PM-00094",
+          "amount": 100000,
+          "date": "2026-02-24",
+          "mode": "Cash"
+        },
+        {
+          "paymentId": "direct-1771927846127",
+          "paymentNumber": "PM-00095",
+          "amount": 900000,
+          "date": "2026-02-24",
+          "mode": "Cash"
+        }
+      ],
+      "amountPaid": 1100000,
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-24T08:54:31.080Z",
+          "action": "payment",
+          "description": "Payment of ₹110 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "1771923316185",
+          "timestamp": "2026-02-24T08:55:16.183Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Paid)",
+          "user": "Vendor"
+        },
+        {
+          "id": "3",
+          "timestamp": "2026-02-24T08:58:12.276Z",
+          "action": "payment",
+          "description": "Payment of ₹99,890 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "4",
+          "timestamp": "2026-02-24T09:41:54.544Z",
+          "action": "payment",
+          "description": "Payment of ₹1,00,000 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "1771926179359",
+          "timestamp": "2026-02-24T09:42:59.356Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Paid)",
+          "user": "Vendor"
+        },
+        {
+          "id": "6",
+          "timestamp": "2026-02-24T10:10:46.127Z",
+          "action": "payment",
+          "description": "Payment of ₹9,00,000 recorded",
+          "user": "Admin User"
+        }
+      ],
+      "paymentReceiptStatus": "Paid"
+    },
+    {
+      "id": "1771932069351",
+      "vendorId": "4",
+      "vendorName": "priyanka k",
+      "billNumber": "19",
+      "orderNumber": "PO-2025-0012",
+      "billDate": "2026-02-24",
+      "dueDate": "2026-02-24",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "Bill for Purchase Order #PO-2025-0012",
+      "notes": "",
+      "items": [
+        {
+          "id": "item-1771932028489-0",
+          "itemName": "Mac",
+          "itemId": "1771911290823",
+          "description": "",
+          "account": "cost_of_goods",
+          "quantity": 1,
+          "rate": 140000,
+          "tax": "IGST18",
+          "taxAmount": 25200,
+          "customerDetails": "none",
+          "amount": 140000,
+          "availableQuantity": 10,
+          "unit": "pcs",
+          "hsnSac": "EW2347"
+        }
+      ],
+      "subTotal": 140000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 25200,
+      "tcsType": "TCS",
+      "tcsCategory": "none",
+      "tcsValue": 0,
+      "tdsValue": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 165200,
+      "purchaseOrderId": "1771932018359",
+      "selectedPurchaseOrderId": "1771932018359",
+      "attachments": [],
+      "tcsAmount": 0,
+      "tdsAmount": 0,
+      "balanceDue": 160000,
+      "status": "PARTIALLY_PAID",
+      "createdBy": "vendor",
+      "createdAt": "2026-02-24T11:21:09.351Z",
+      "updatedAt": "2026-02-24T11:42:25.085Z",
+      "activityLogs": [
+        {
+          "id": "1771933224722",
+          "timestamp": "2026-02-24T11:40:24.722Z",
+          "action": "approved",
+          "description": "Bill approved by Admin",
+          "user": "Admin"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-24T11:40:55.565Z",
+          "action": "payment",
+          "description": "Payment of ₹5,200 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "1771933342245",
+          "timestamp": "2026-02-24T11:42:22.241Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933342402",
+          "timestamp": "2026-02-24T11:42:22.399Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933344970",
+          "timestamp": "2026-02-24T11:42:24.967Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933345088",
+          "timestamp": "2026-02-24T11:42:25.085Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        }
+      ],
+      "paymentsRecorded": [
+        {
+          "paymentId": "direct-1771933255565",
+          "paymentNumber": "PM-00098",
+          "amount": 5200,
+          "date": "2026-02-24",
+          "mode": "Cash"
+        }
+      ],
+      "amountPaid": 5200,
+      "paymentReceiptStatus": "Pending Verification"
+    },
+    {
+      "id": "1771933537895",
+      "vendorId": "1",
+      "vendorName": "Prajwal K",
+      "billNumber": "18",
+      "orderNumber": "PO-2025-0005",
+      "billDate": "2026-02-24",
+      "dueDate": "2026-02-24",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "Bill for Purchase Order #PO-2025-0005",
+      "notes": "",
+      "items": [
+        {
+          "id": "item-1771933528436-0",
+          "itemName": "Tab",
+          "itemId": "1770351067854",
+          "description": "ok",
+          "account": "Cost of Goods Sold",
+          "quantity": 5,
+          "rate": 15000,
+          "tax": "gst_18",
+          "taxAmount": 0,
+          "customerDetails": "none",
+          "amount": 75000,
+          "unit": "pcs",
+          "hsnSac": ""
+        }
+      ],
+      "subTotal": 75000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 0,
+      "tcsType": "TCS",
+      "tcsCategory": "none",
+      "tcsValue": 0,
+      "tdsValue": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 75000,
+      "purchaseOrderId": "1770364813871",
+      "selectedPurchaseOrderId": "1770364813871",
+      "attachments": [],
+      "tcsAmount": 0,
+      "tdsAmount": 0,
+      "balanceDue": 70000,
+      "status": "PARTIALLY_PAID",
+      "createdBy": "vendor",
+      "createdAt": "2026-02-24T11:45:37.896Z",
+      "updatedAt": "2026-02-24T11:50:54.727Z",
+      "activityLogs": [
+        {
+          "id": "1771933563653",
+          "timestamp": "2026-02-24T11:46:03.653Z",
+          "action": "approved",
+          "description": "Bill approved by Admin",
+          "user": "Admin"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-24T11:46:17.965Z",
+          "action": "payment",
+          "description": "Payment of ₹5,000 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "1771933607679",
+          "timestamp": "2026-02-24T11:46:47.677Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933607800",
+          "timestamp": "2026-02-24T11:46:47.797Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933627191",
+          "timestamp": "2026-02-24T11:47:07.189Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933627306",
+          "timestamp": "2026-02-24T11:47:07.302Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933680893",
+          "timestamp": "2026-02-24T11:48:00.891Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Paid)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933681015",
+          "timestamp": "2026-02-24T11:48:01.013Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933683333",
+          "timestamp": "2026-02-24T11:48:03.331Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Paid)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933683440",
+          "timestamp": "2026-02-24T11:48:03.436Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933741934",
+          "timestamp": "2026-02-24T11:49:01.931Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933742044",
+          "timestamp": "2026-02-24T11:49:02.041Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933756870",
+          "timestamp": "2026-02-24T11:49:16.867Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933757009",
+          "timestamp": "2026-02-24T11:49:17.006Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933761634",
+          "timestamp": "2026-02-24T11:49:21.628Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933761736",
+          "timestamp": "2026-02-24T11:49:21.732Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933854620",
+          "timestamp": "2026-02-24T11:50:54.617Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771933854730",
+          "timestamp": "2026-02-24T11:50:54.727Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        }
+      ],
+      "paymentsRecorded": [
+        {
+          "paymentId": "direct-1771933577965",
+          "paymentNumber": "PM-00099",
+          "amount": 5000,
+          "date": "2026-02-24",
+          "mode": "Cash"
+        }
+      ],
+      "amountPaid": 5000,
+      "paymentReceiptStatus": "Pending Verification"
+    },
+    {
+      "id": "1771993714012",
+      "vendorId": "1",
+      "vendorName": "Prajwal K",
+      "billNumber": "18",
+      "orderNumber": "PO-2025-0013",
+      "billDate": "2026-02-25",
+      "dueDate": "2026-02-25",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "Bill for Purchase Order #PO-2025-0013",
+      "notes": "",
+      "items": [
+        {
+          "id": "item-1771993535311-0",
+          "itemName": "phone",
+          "itemId": "1771993463426",
+          "description": "ajfa",
+          "account": "cost_of_goods",
+          "quantity": 5,
+          "rate": 25000,
+          "tax": "IGST18",
+          "taxAmount": 22500,
+          "customerDetails": "none",
+          "amount": 125000,
+          "availableQuantity": 50,
+          "unit": "pcs",
+          "hsnSac": "EW2347"
+        }
+      ],
+      "subTotal": 125000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 22500,
+      "tcsType": "TCS",
+      "tcsCategory": "none",
+      "tcsValue": 0,
+      "tdsValue": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 147500,
+      "purchaseOrderId": "1771993316675",
+      "selectedPurchaseOrderId": "1771993316675",
+      "attachments": [],
+      "tcsAmount": 0,
+      "tdsAmount": 0,
+      "balanceDue": 140000,
+      "status": "PARTIALLY_PAID",
+      "createdBy": "vendor",
+      "createdAt": "2026-02-25T04:28:34.012Z",
+      "updatedAt": "2026-02-25T04:41:15.593Z",
+      "paymentsRecorded": [
+        {
+          "paymentId": "direct-1771993740268",
+          "paymentNumber": "PM-00100",
+          "amount": 500,
+          "date": "2026-02-25",
+          "mode": "Cash"
+        },
+        {
+          "paymentId": "direct-1771994328588",
+          "paymentNumber": "PM-00101",
+          "amount": 7000,
+          "date": "2026-02-25",
+          "mode": "Cash"
+        }
+      ],
+      "amountPaid": 7500,
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-25T04:29:00.268Z",
+          "action": "payment",
+          "description": "Payment of ₹500 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "1771993985476",
+          "timestamp": "2026-02-25T04:33:05.473Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771993985606",
+          "timestamp": "2026-02-25T04:33:05.602Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "4",
+          "timestamp": "2026-02-25T04:38:48.588Z",
+          "action": "payment",
+          "description": "Payment of ₹7,000 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "1771994358151",
+          "timestamp": "2026-02-25T04:39:18.145Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771994475480",
+          "timestamp": "2026-02-25T04:41:15.476Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1771994475597",
+          "timestamp": "2026-02-25T04:41:15.593Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        }
+      ],
+      "paymentReceiptStatus": "Pending Verification"
+    }
+  ],
+  "nextBillNumber": 18,
+  "accounts": [
+    {
+      "id": "1",
+      "name": "Cost of Goods Sold",
+      "type": "expense"
+    },
+    {
+      "id": "2",
+      "name": "Office Supplies",
+      "type": "expense"
+    },
+    {
+      "id": "3",
+      "name": "Software",
+      "type": "expense"
+    },
+    {
+      "id": "4",
+      "name": "Professional Services",
+      "type": "expense"
+    },
+    {
+      "id": "5",
+      "name": "Utilities",
+      "type": "expense"
+    },
+    {
+      "id": "6",
+      "name": "Rent",
+      "type": "expense"
+    },
+    {
+      "id": "7",
+      "name": "Travel Expense",
+      "type": "expense"
+    },
+    {
+      "id": "8",
+      "name": "Marketing",
+      "type": "expense"
+    }
+  ],
+  "taxes": [
+    {
+      "id": "1",
+      "name": "IGST18",
+      "rate": 18
+    },
+    {
+      "id": "2",
+      "name": "CGST9",
+      "rate": 9
+    },
+    {
+      "id": "3",
+      "name": "SGST9",
+      "rate": 9
+    },
+    {
+      "id": "4",
+      "name": "GST5",
+      "rate": 5
+    },
+    {
+      "id": "5",
+      "name": "GST12",
+      "rate": 12
+    },
+    {
+      "id": "6",
+      "name": "GST28",
+      "rate": 28
+    }
+  ]
+}
