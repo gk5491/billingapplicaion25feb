@@ -741,8 +741,16 @@ export default function VendorPaymentHistoryPage() {
   }, []);
 
   const fetchPayments = async () => {
+    const user = useAuthStore.getState().user;
+    const isSuperAdmin = user?.role === 'super_admin';
+    const selectedVendorId = user?.selectedVendorId;
+    
+    let url = "/api/vendor/payments";
+    if (isSuperAdmin && selectedVendorId) {
+      url += `?vendorId=${selectedVendorId}`;
+    }
     try {
-      const res = await fetch("/api/vendor/payments", {
+      const res = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -758,7 +766,7 @@ export default function VendorPaymentHistoryPage() {
 
   useEffect(() => {
     fetchPayments();
-  }, [token]);
+  }, [token, useAuthStore.getState().user?.selectedVendorId]);
 
   const handleConfirm = async (payment: PaymentRecord) => {
     setIsProcessing(true);

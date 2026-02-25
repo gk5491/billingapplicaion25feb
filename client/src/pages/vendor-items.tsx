@@ -100,7 +100,7 @@ const emptyForm = {
 
 export default function VendorItemsPage() {
   const { toast } = useToast();
-  const { token } = useAuthStore();
+  const { token, user } = useAuthStore();
   const [items, setItems] = useState<VendorItem[]>([]);
   const [totalItems, setTotalItems] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -124,7 +124,7 @@ export default function VendorItemsPage() {
 
   useEffect(() => {
     fetchItems();
-  }, [searchQuery, activeFilter, typeFilter, page]);
+  }, [searchQuery, activeFilter, typeFilter, page, user?.selectedVendorId]);
 
   const fetchItems = async () => {
     try {
@@ -138,6 +138,9 @@ export default function VendorItemsPage() {
       params.set("sortOrder", sortOrder);
       params.set("page", page.toString());
       params.set("limit", "50");
+      if (user?.role === 'super_admin' && user?.selectedVendorId) {
+        params.set("vendorId", user.selectedVendorId);
+      }
 
       const response = await fetch(`/api/vendor/items?${params.toString()}`, { headers });
       const result = await response.json();

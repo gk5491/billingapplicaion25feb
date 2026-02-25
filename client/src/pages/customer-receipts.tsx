@@ -45,8 +45,8 @@ export default function CustomerReceiptsPage() {
     const [branding, setBranding] = useState<any>(null);
 
     const { data: receipts, isLoading } = useQuery<any>({
-        queryKey: ["/api/customer/receipts", { customerId: user?.id }],
-        enabled: !!user?.id,
+        queryKey: ["/api/customer/receipts", { customerId: (user?.role === 'super_admin' && user?.selectedCustomerId) ? user.selectedCustomerId : user?.id }],
+        enabled: !!(user?.id || user?.selectedCustomerId),
     });
 
     useEffect(() => {

@@ -438,8 +438,16 @@ export default function VendorReceiptsPage() {
   }, []);
 
   const fetchReceipts = async () => {
+    const user = useAuthStore.getState().user;
+    const isSuperAdmin = user?.role === 'super_admin';
+    const selectedVendorId = user?.selectedVendorId;
+    
+    let url = "/api/vendor/receipts";
+    if (isSuperAdmin && selectedVendorId) {
+      url += `?vendorId=${selectedVendorId}`;
+    }
     try {
-      const res = await fetch("/api/vendor/receipts", {
+      const res = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -484,7 +492,10 @@ export default function VendorReceiptsPage() {
     }
   };
 
-  useEffect(() => { fetchReceipts(); fetchVendorPayments(); }, [token]);
+  useEffect(() => { 
+    fetchReceipts(); 
+    fetchVendorPayments(); 
+  }, [token, useAuthStore.getState().user?.selectedVendorId]);
   useEffect(() => { if (!isLoading) fetchConfirmedPayments(); }, [isLoading, receipts]);
 
   const getPaymentForReceipt = (receipt: any) => {

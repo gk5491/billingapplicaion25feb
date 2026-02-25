@@ -35,8 +35,17 @@ export default function CustomerPaymentHistoryPage() {
     const [selectedPayment, setSelectedPayment] = useState<any>(null);
 
     const { data: paymentsData, isLoading } = useQuery<any>({
-        queryKey: ["/api/flow/my-payments"],
-        enabled: !!user?.id,
+        queryKey: ["/api/flow/my-payments", { customerId: (user?.role === 'super_admin' && user?.selectedCustomerId) ? user.selectedCustomerId : user?.id }],
+        queryFn: async () => {
+            const url = (user?.role === 'super_admin' && user?.selectedCustomerId)
+                ? `/api/flow/my-payments?customerId=${user.selectedCustomerId}`
+                : "/api/flow/my-payments";
+            const res = await fetch(url, {
+                headers: { Authorization: `Bearer ${useAuthStore.getState().token}` }
+            });
+            return res.json();
+        },
+        enabled: !!(user?.id || user?.selectedCustomerId),
     });
 
     const payments = paymentsData?.data || [];

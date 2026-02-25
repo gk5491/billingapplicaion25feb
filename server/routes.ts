@@ -9449,16 +9449,22 @@ export async function registerRoutes(
   // Vendor Dashboard
   app.get("/api/vendor/dashboard", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
     try {
-      const vendor = await getVendorFromUser(req);
-      if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+      let vendorId: string | undefined;
+      if (req.user?.role === 'super_admin' && req.query.vendorId) {
+        vendorId = req.query.vendorId as string;
+      } else {
+        const vendor = await getVendorFromUser(req);
+        if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+        vendorId = vendor.id;
+      }
 
       const poData = readPurchaseOrdersData();
       const billsData = readBillsData();
       const paymentsMadeData = readPaymentsMadeDataGlobal();
 
-      const vendorPOs = poData.purchaseOrders.filter((po: any) => po.vendorId === vendor.id || po.vendorName === vendor.displayName);
-      const vendorBills = billsData.bills.filter((b: any) => b.vendorId === vendor.id || b.vendorName === vendor.displayName);
-      const vendorPayments = paymentsMadeData.paymentsMade.filter((p: any) => p.vendorId === vendor.id || p.vendorName === vendor.displayName);
+      const vendorPOs = poData.purchaseOrders.filter((po: any) => po.vendorId === vendorId);
+      const vendorBills = billsData.bills.filter((b: any) => b.vendorId === vendorId);
+      const vendorPayments = paymentsMadeData.paymentsMade.filter((p: any) => p.vendorId === vendorId);
 
       const pendingBills = vendorBills.filter((b: any) => b.status !== "Paid" && b.status !== "PAID").length;
       const outstandingAmount = vendorBills.reduce((sum: number, b: any) => sum + (b.balanceDue || b.total || 0), 0);
@@ -9503,16 +9509,28 @@ export async function registerRoutes(
   // Vendor Profile
   app.get("/api/vendor/profile", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
     try {
-      const vendor = await getVendorFromUser(req);
-      if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+      let vendorId: string | undefined;
+      let vendor: any;
+      const vendorsData = readVendorsData();
+
+      if (req.user?.role === 'super_admin' && req.query.vendorId) {
+        vendorId = req.query.vendorId as string;
+        vendor = vendorsData.vendors.find((v: any) => v.id === vendorId);
+      } else {
+        vendor = await getVendorFromUser(req);
+        if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+        vendorId = vendor.id;
+      }
+
+      if (!vendor) return res.status(404).json({ success: false, message: "Vendor not found" });
 
       const poData = readPurchaseOrdersData();
       const billsData = readBillsData();
       const paymentsMadeData = readPaymentsMadeDataGlobal();
 
-      const vendorPOs = poData.purchaseOrders.filter((po: any) => po.vendorId === vendor.id || po.vendorName === vendor.displayName);
-      const vendorBills = billsData.bills.filter((b: any) => b.vendorId === vendor.id || b.vendorName === vendor.displayName);
-      const vendorPayments = paymentsMadeData.paymentsMade.filter((p: any) => p.vendorId === vendor.id || p.vendorName === vendor.displayName);
+      const vendorPOs = poData.purchaseOrders.filter((po: any) => po.vendorId === vendorId);
+      const vendorBills = billsData.bills.filter((b: any) => b.vendorId === vendorId);
+      const vendorPayments = paymentsMadeData.paymentsMade.filter((p: any) => p.vendorId === vendorId);
 
       res.json({
         success: true,
@@ -9564,11 +9582,17 @@ export async function registerRoutes(
   // Vendor Purchase Orders - list
   app.get("/api/vendor/purchase-orders", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
     try {
-      const vendor = await getVendorFromUser(req);
-      if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+      let vendorId: string | undefined;
+      if (req.user?.role === 'super_admin' && req.query.vendorId) {
+        vendorId = req.query.vendorId as string;
+      } else {
+        const vendor = await getVendorFromUser(req);
+        if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+        vendorId = vendor.id;
+      }
 
       const poData = readPurchaseOrdersData();
-      const vendorPOs = poData.purchaseOrders.filter((po: any) => po.vendorId === vendor.id || po.vendorName === vendor.displayName);
+      const vendorPOs = poData.purchaseOrders.filter((po: any) => po.vendorId === vendorId);
 
       res.json({ success: true, data: vendorPOs });
     } catch (error) {
@@ -9580,15 +9604,16 @@ export async function registerRoutes(
   app.patch("/api/vendor/purchase-orders/:id/accept", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
     try {
       const vendor = await getVendorFromUser(req);
-      if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+      const vendorId = (req.user?.role === 'super_admin' && req.query.vendorId) ? (req.query.vendorId as string) : vendor?.id;
+      if (!vendorId) return res.status(403).json({ success: false, message: "Vendor not found" });
 
       const poData = readPurchaseOrdersData();
-      const poIndex = poData.purchaseOrders.findIndex((po: any) => po.id === req.params.id);
+      const poIndex = poData.purchaseOrders.findIndex((po: any) => po.id === req.params.id && po.vendorId === vendorId);
       if (poIndex === -1) return res.status(404).json({ success: false, message: "Purchase order not found" });
 
       poData.purchaseOrders[poIndex].status = "Accepted";
       poData.purchaseOrders[poIndex].acceptedAt = new Date().toISOString();
-      poData.purchaseOrders[poIndex].acceptedBy = vendor.displayName;
+      poData.purchaseOrders[poIndex].acceptedBy = vendor?.displayName || "Super Admin";
       writePurchaseOrdersData(poData);
 
       res.json({ success: true, data: poData.purchaseOrders[poIndex] });
@@ -9601,15 +9626,16 @@ export async function registerRoutes(
   app.patch("/api/vendor/purchase-orders/:id/reject", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
     try {
       const vendor = await getVendorFromUser(req);
-      if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+      const vendorId = (req.user?.role === 'super_admin' && req.query.vendorId) ? (req.query.vendorId as string) : vendor?.id;
+      if (!vendorId) return res.status(403).json({ success: false, message: "Vendor not found" });
 
       const poData = readPurchaseOrdersData();
-      const poIndex = poData.purchaseOrders.findIndex((po: any) => po.id === req.params.id);
+      const poIndex = poData.purchaseOrders.findIndex((po: any) => po.id === req.params.id && po.vendorId === vendorId);
       if (poIndex === -1) return res.status(404).json({ success: false, message: "Purchase order not found" });
 
       poData.purchaseOrders[poIndex].status = "Rejected";
       poData.purchaseOrders[poIndex].rejectedAt = new Date().toISOString();
-      poData.purchaseOrders[poIndex].rejectedBy = vendor.displayName;
+      poData.purchaseOrders[poIndex].rejectedBy = vendor?.displayName || "Super Admin";
       poData.purchaseOrders[poIndex].rejectionReason = req.body.reason || "";
       writePurchaseOrdersData(poData);
 
@@ -9622,11 +9648,17 @@ export async function registerRoutes(
   // Vendor Bills - list
   app.get("/api/vendor/bills", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
     try {
-      const vendor = await getVendorFromUser(req);
-      if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+      let vendorId: string | undefined;
+      if (req.user?.role === 'super_admin' && req.query.vendorId) {
+        vendorId = req.query.vendorId as string;
+      } else {
+        const vendor = await getVendorFromUser(req);
+        if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+        vendorId = vendor.id;
+      }
 
       const billsData = readBillsData();
-      const vendorBills = billsData.bills.filter((b: any) => b.vendorId === vendor.id || b.vendorName === vendor.displayName);
+      const vendorBills = billsData.bills.filter((b: any) => b.vendorId === vendorId);
 
       res.json({ success: true, data: vendorBills });
     } catch (error) {
@@ -9705,11 +9737,17 @@ export async function registerRoutes(
   // Vendor Payments - list
   app.get("/api/vendor/payments", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
     try {
-      const vendor = await getVendorFromUser(req);
-      if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+      let vendorId: string | undefined;
+      if (req.user?.role === 'super_admin' && req.query.vendorId) {
+        vendorId = req.query.vendorId as string;
+      } else {
+        const vendor = await getVendorFromUser(req);
+        if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+        vendorId = vendor.id;
+      }
 
       const paymentsMadeData = readPaymentsMadeDataGlobal();
-      let vendorPayments = paymentsMadeData.paymentsMade.filter((p: any) => p.vendorId === vendor.id || p.vendorName === vendor.displayName);
+      let vendorPayments = paymentsMadeData.paymentsMade.filter((p: any) => p.vendorId === vendorId);
 
       if (req.query.status) {
         vendorPayments = vendorPayments.filter((p: any) => (p.vendorStatus || p.status) === req.query.status);
@@ -9721,13 +9759,85 @@ export async function registerRoutes(
     }
   });
 
+  // Vendor Confirm Payment
+  app.patch("/api/vendor/payments/:id/confirm", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
+    try {
+      const vendor = await getVendorFromUser(req);
+      const vendorId = (req.user?.role === 'super_admin' && req.query.vendorId) ? (req.query.vendorId as string) : vendor?.id;
+      if (!vendorId) return res.status(403).json({ success: false, message: "Vendor not found" });
+
+      const paymentsMadeData = readPaymentsMadeDataGlobal();
+      const paymentIndex = paymentsMadeData.paymentsMade.findIndex((p: any) => p.id === req.params.id && p.vendorId === vendorId);
+      if (paymentIndex === -1) return res.status(404).json({ success: false, message: "Payment not found" });
+
+      paymentsMadeData.paymentsMade[paymentIndex].vendorStatus = "Confirmed";
+      paymentsMadeData.paymentsMade[paymentIndex].confirmedAt = new Date().toISOString();
+      paymentsMadeData.paymentsMade[paymentIndex].confirmedBy = vendor?.displayName || "Super Admin";
+
+      // Update bill status if applicable
+      const payment = paymentsMadeData.paymentsMade[paymentIndex];
+      if (payment.billId || payment.bills?.length > 0) {
+        const billsData = readBillsData();
+        const billId = payment.billId || payment.bills?.[0]?.billId;
+        const billIndex = billsData.bills.findIndex((b: any) => b.id === billId);
+        if (billIndex !== -1) {
+          const bill = billsData.bills[billIndex];
+          const newPaidAmount = (bill.amountPaid || 0) + (payment.amount || 0);
+          bill.amountPaid = newPaidAmount;
+          bill.balanceDue = (bill.total || 0) - newPaidAmount;
+          if (bill.balanceDue <= 0) {
+            bill.status = "Paid";
+            bill.balanceDue = 0;
+          } else {
+            bill.status = "Partially Paid";
+          }
+          writeBillsData(billsData);
+        }
+      }
+
+      writePaymentsMadeDataGlobal(paymentsMadeData);
+      res.json({ success: true, data: paymentsMadeData.paymentsMade[paymentIndex] });
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Failed to confirm payment" });
+    }
+  });
+
+  // Vendor Dispute Payment
+  app.patch("/api/vendor/payments/:id/dispute", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
+    try {
+      const vendor = await getVendorFromUser(req);
+      const vendorId = (req.user?.role === 'super_admin' && req.query.vendorId) ? (req.query.vendorId as string) : vendor?.id;
+      if (!vendorId) return res.status(403).json({ success: false, message: "Vendor not found" });
+
+      const paymentsMadeData = readPaymentsMadeDataGlobal();
+      const paymentIndex = paymentsMadeData.paymentsMade.findIndex((p: any) => p.id === req.params.id && p.vendorId === vendorId);
+      if (paymentIndex === -1) return res.status(404).json({ success: false, message: "Payment not found" });
+
+      paymentsMadeData.paymentsMade[paymentIndex].vendorStatus = "Disputed";
+      paymentsMadeData.paymentsMade[paymentIndex].disputeReason = req.body.reason || "";
+      paymentsMadeData.paymentsMade[paymentIndex].disputedAt = new Date().toISOString();
+      paymentsMadeData.paymentsMade[paymentIndex].disputedBy = vendor?.displayName || "Super Admin";
+      writePaymentsMadeDataGlobal(paymentsMadeData);
+
+      res.json({ success: true, data: paymentsMadeData.paymentsMade[paymentIndex] });
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Failed to dispute payment" });
+    }
+  });
+
   // Vendor Payment Receipts - list
   app.get("/api/vendor/receipts", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
     try {
-      const vendor = await getVendorFromUser(req);
-      if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+      let vendorId: string | undefined;
+      if (req.user?.role === 'super_admin' && req.query.vendorId) {
+        vendorId = req.query.vendorId as string;
+      } else {
+        const vendor = await getVendorFromUser(req);
+        if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+        vendorId = vendor.id;
+      }
       const data = readVendorPaymentReceiptsData();
-      const vendorReceipts = (data.receipts || []).filter((r: any) => r.vendorId === vendor.id);
+      const vendorReceipts = (data.receipts || []).filter((r: any) => r.vendorId === vendorId);
       res.json({ success: true, data: vendorReceipts });
     } catch (error) {
       console.error("Failed to load vendor receipts:", error);
@@ -9753,12 +9863,17 @@ export async function registerRoutes(
   app.post("/api/vendor/receipts", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
     try {
       const vendor = await getVendorFromUser(req);
-      if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+      const vendorId = (req.user?.role === 'super_admin' && req.query.vendorId) ? (req.query.vendorId as string) : vendor?.id;
+      if (!vendorId) return res.status(403).json({ success: false, message: "Vendor not found" });
+
       const data = readVendorPaymentReceiptsData();
+      const vendorsData = readVendorsData();
+      const currentVendor = vendorsData.vendors.find((v: any) => v.id === vendorId);
+
       const receipt = {
         id: String(Date.now()),
-        vendorId: vendor.id,
-        vendorName: vendor.displayName || vendor.companyName,
+        vendorId: vendorId,
+        vendorName: currentVendor?.displayName || currentVendor?.companyName || "Vendor",
         amount: Number(req.body.amount) || 0,
         paymentStatus: req.body.paymentStatus || "Not Verified",
         notes: req.body.notes || "",
@@ -9780,9 +9895,11 @@ export async function registerRoutes(
   app.patch("/api/vendor/receipts/:id/send", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
     try {
       const vendor = await getVendorFromUser(req);
-      if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+      const vendorId = (req.user?.role === 'super_admin' && req.query.vendorId) ? (req.query.vendorId as string) : vendor?.id;
+      if (!vendorId) return res.status(403).json({ success: false, message: "Vendor not found" });
+
       const data = readVendorPaymentReceiptsData();
-      const idx = (data.receipts || []).findIndex((r: any) => r.id === req.params.id && r.vendorId === vendor.id);
+      const idx = (data.receipts || []).findIndex((r: any) => r.id === req.params.id && r.vendorId === vendorId);
       if (idx === -1) return res.status(404).json({ success: false, message: "Receipt not found" });
       const receipt = data.receipts[idx];
       // Update status if provided
@@ -9828,11 +9945,13 @@ export async function registerRoutes(
         const orgData = readOrganizationsData();
         const orgEmail = orgData.organizations[0]?.email;
         if (orgEmail) {
+          const vendorsData = readVendorsData();
+          const currentVendor = vendorsData.vendors.find((v: any) => v.id === vendorId);
           await EmailTriggerService.createTrigger({
-            customerId: vendor.id,
+            customerId: vendorId,
             recipients: [orgEmail],
-            customSubject: `Vendor Receipt: ${receipt.id} - ${receipt.vendorName}`,
-            customBody: `<p>Vendor <strong>${receipt.vendorName}</strong> has sent a payment receipt for ₹${receipt.amount}.</p><p>Status: ${receipt.paymentStatus}</p><p>Notes: ${receipt.notes || '-'} </p>`,
+            customSubject: `Vendor Receipt: ${receipt.id} - ${currentVendor?.displayName || currentVendor?.companyName}`,
+            customBody: `<p>Vendor <strong>${currentVendor?.displayName || currentVendor?.companyName}</strong> has sent a payment receipt for ₹${receipt.amount}.</p><p>Status: ${receipt.paymentStatus}</p><p>Notes: ${receipt.notes || '-'} </p>`,
             sendMode: 'immediate'
           }, { receipt });
         }
@@ -9875,15 +9994,16 @@ export async function registerRoutes(
   app.patch("/api/vendor/payments/:id/confirm", authenticate, requireRole("vendor"), async (req: Request, res: Response) => {
     try {
       const vendor = await getVendorFromUser(req);
-      if (!vendor) return res.status(403).json({ success: false, message: "Vendor not found" });
+      const vendorId = (req.user?.role === 'super_admin' && req.query.vendorId) ? (req.query.vendorId as string) : vendor?.id;
+      if (!vendorId) return res.status(403).json({ success: false, message: "Vendor not found" });
 
       const paymentsMadeData = readPaymentsMadeDataGlobal();
-      const paymentIndex = paymentsMadeData.paymentsMade.findIndex((p: any) => p.id === req.params.id);
+      const paymentIndex = paymentsMadeData.paymentsMade.findIndex((p: any) => p.id === req.params.id && p.vendorId === vendorId);
       if (paymentIndex === -1) return res.status(404).json({ success: false, message: "Payment not found" });
 
       paymentsMadeData.paymentsMade[paymentIndex].vendorStatus = "Confirmed";
       paymentsMadeData.paymentsMade[paymentIndex].confirmedAt = new Date().toISOString();
-      paymentsMadeData.paymentsMade[paymentIndex].confirmedBy = vendor.displayName;
+      paymentsMadeData.paymentsMade[paymentIndex].confirmedBy = vendor?.displayName || "Super Admin";
 
       // Update bill status if applicable
       const payment = paymentsMadeData.paymentsMade[paymentIndex];

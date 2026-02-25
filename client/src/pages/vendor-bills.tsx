@@ -921,8 +921,16 @@ export default function VendorBillsPage() {
   }, []);
 
   const fetchBills = async () => {
+    const user = useAuthStore.getState().user;
+    const isSuperAdmin = user?.role === 'super_admin';
+    const selectedVendorId = user?.selectedVendorId;
+    
+    let url = "/api/vendor/bills";
+    if (isSuperAdmin && selectedVendorId) {
+      url += `?vendorId=${selectedVendorId}`;
+    }
     try {
-      const res = await fetch("/api/vendor/bills", {
+      const res = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -990,7 +998,7 @@ export default function VendorBillsPage() {
     fetchBranding();
     fetchVendorItems();
     fetchPurchaseOrders();
-  }, [token]);
+  }, [token, useAuthStore.getState().user?.selectedVendorId]);
 
   const handleBillClick = (bill: VendorBill) => {
     setSelectedBill(bill);

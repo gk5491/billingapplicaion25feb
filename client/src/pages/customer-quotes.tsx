@@ -10,7 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 import QuoteDetailPanel from "@/modules/sales/components/QuoteDetailPanel";
 
 export default function CustomerQuotesPage() {
-    const { token } = useAuthStore();
+    const { token, user } = useAuthStore();
     const { toast } = useToast();
     const [quotes, setQuotes] = useState<any[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -19,7 +19,10 @@ export default function CustomerQuotesPage() {
     const fetchQuotes = async () => {
         setIsLoading(true);
         try {
-            const res = await fetch("/api/flow/quotes", {
+            const url = (user?.role === 'super_admin' && user?.selectedCustomerId)
+                ? `/api/flow/quotes?customerId=${user.selectedCustomerId}`
+                : "/api/flow/quotes";
+            const res = await fetch(url, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             const data = await res.json();
@@ -42,7 +45,7 @@ export default function CustomerQuotesPage() {
 
     useEffect(() => {
         if (token) fetchQuotes();
-    }, [token]);
+    }, [token, user?.selectedCustomerId]);
 
     const handleAction = async (id: string, action: 'approve' | 'reject') => {
         try {

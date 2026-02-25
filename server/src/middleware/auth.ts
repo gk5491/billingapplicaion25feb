@@ -58,7 +58,7 @@ export const requireRole = (...roles: string[]) => {
       });
     }
 
-    if (!roles.includes(req.user.role)) {
+    if (!roles.includes(req.user.role) && req.user.role !== 'super_admin') {
       return res.status(403).json({
         success: false,
         message: 'Insufficient permissions',
