@@ -1,13 +1,15 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-interface User {
+export interface User {
   id: string;
   email: string;
   name: string;
   role: string;
   permissions?: string[];
   avatar?: string;
+  selectedCustomerId?: string | null;
+  selectedVendorId?: string | null;
 }
 
 interface AuthState {
@@ -19,6 +21,8 @@ interface AuthState {
   logout: () => void;
   setLoading: (loading: boolean) => void;
   updateUser: (user: Partial<User>) => void;
+  setSelectedCustomer: (customerId: string | null) => void;
+  setSelectedVendor: (vendorId: string | null) => void;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -36,6 +40,14 @@ export const useAuthStore = create<AuthState>()(
       updateUser: (userData) =>
         set((state) => ({
           user: state.user ? { ...state.user, ...userData } : null,
+        })),
+      setSelectedCustomer: (customerId) =>
+        set((state) => ({
+          user: state.user ? { ...state.user, selectedCustomerId: customerId } : null,
+        })),
+      setSelectedVendor: (vendorId) =>
+        set((state) => ({
+          user: state.user ? { ...state.user, selectedVendorId: vendorId } : null,
         })),
     }),
     {

@@ -1556,14 +1556,21 @@ export default function VendorsPage() {
 
     useEffect(() => {
         fetchVendors();
-    }, []);
+    }, [user?.selectedVendorId]);
 
+    const { user } = useAuthStore();
     const fetchVendors = async () => {
         try {
             const response = await fetch('/api/vendors');
             if (response.ok) {
                 const data = await response.json();
-                setVendors(data.data || []);
+                let vendorsData = data.data || [];
+                // Super Admin filtering
+                const currentUser = useAuthStore.getState().user;
+                if (currentUser?.role === 'super_admin' && currentUser?.selectedVendorId) {
+                    vendorsData = vendorsData.filter((v: any) => v.id === currentUser.selectedVendorId);
+                }
+                setVendors(vendorsData);
             }
         } catch (error) {
             console.error('Failed to fetch vendors:', error);

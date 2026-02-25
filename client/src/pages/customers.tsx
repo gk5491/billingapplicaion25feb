@@ -1946,14 +1946,20 @@ export default function CustomersPage() {
 
   useEffect(() => {
     fetchCustomers();
-  }, []);
+  }, [user?.selectedCustomerId]);
 
   const fetchCustomers = async () => {
     try {
       const response = await fetch('/api/customers');
       if (response.ok) {
         const data = await response.json();
-        setCustomers(data.data || []);
+        let customersData = data.data || [];
+        // Super Admin filtering
+        const currentUser = useAuthStore.getState().user;
+        if (currentUser?.role === 'super_admin' && currentUser?.selectedCustomerId) {
+          customersData = customersData.filter((c: any) => c.id === currentUser.selectedCustomerId);
+        }
+        setCustomers(customersData);
       }
     } catch (error) {
       console.error('Failed to fetch customers:', error);

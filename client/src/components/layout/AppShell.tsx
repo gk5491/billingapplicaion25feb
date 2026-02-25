@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -15,9 +15,23 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { useOrganization } from "@/context/OrganizationContext";
 import { useBranding } from "@/hooks/use-branding";
 import { useAuthStore } from "@/store/authStore";
+import { useQuery } from "@tanstack/react-query";
 import {
   ChevronsUpDown,
   Check,
@@ -40,7 +54,10 @@ import {
   Home,
   PanelLeftClose,
   LogOut,
-  History
+  History,
+  ShieldAlert,
+  UserCheck,
+  Store
 } from "lucide-react";
 
 interface NavItemProps {
@@ -98,12 +115,14 @@ const CollapsibleNavItem = ({ id, icon: Icon, label, children, openMenu, onMenuC
   const isOpen = openMenu === id;
 
   // Check if any child item is active to highlight the parent
-  const hasActiveChild = (children as any)?.props?.children?.some((child: any) => {
-    if (child && child.props && child.props.href) {
-      return location === child.props.href;
-    }
-    return false;
-  }) || false;
+  const hasActiveChild = useMemo(() => {
+    return (children as any)?.props?.children?.some((child: any) => {
+      if (child && child.props && child.props.href) {
+        return location === child.props.href;
+      }
+      return false;
+    }) || false;
+  }, [children, location]);
 
   return (
     <Collapsible open={isOpen} onOpenChange={(open) => {
@@ -147,11 +166,33 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const { organizations, currentOrganization, setCurrentOrganization } = useOrganization();
   const { data: branding } = useBranding();
-  const { user, logout } = useAuthStore();
+  const { user, logout, setSelectedCustomer, setSelectedVendor } = useAuthStore();
   const isCustomer = user?.role === 'customer';
   const isVendor = user?.role === 'vendor';
+  const isSuperAdmin = user?.role === 'super_admin';
 
-  // ... NavItem definitions
+  const [customerOpen, setCustomerOpen] = useState(false);
+  const [vendorOpen, setVendorOpen] = useState(false);
+
+  const { data: customersData } = useQuery<{ customers: any[] }>({
+    queryKey: ['/api/customers'],
+    enabled: isSuperAdmin,
+  });
+
+  const { data: vendorsData } = useQuery<{ vendors: any[] }>({
+    queryKey: ['/api/vendors'],
+    enabled: isSuperAdmin,
+  });
+
+  const selectedCustomer = useMemo(() => 
+    customersData?.data?.find((c: any) => c.id === user?.selectedCustomerId),
+    [customersData, user?.selectedCustomerId]
+  );
+
+  const selectedVendor = useMemo(() => 
+    vendorsData?.data?.find((v: any) => v.id === user?.selectedVendorId),
+    [vendorsData, user?.selectedVendorId]
+  );
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-sidebar border-r border-sidebar-border">
@@ -216,7 +257,18 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       <ScrollArea className="flex-1 py-3">
         <div className="px-2 space-y-0.5">
-          {isVendor ? (
+          {isSuperAdmin ? (
+            <>
+              <NavItem href="/" icon={Home} label="Dashboard" />
+              <div className="px-3 py-2 text-xs font-semibold text-sidebar-foreground/40 uppercase tracking-wider">
+                Management
+              </div>
+              <NavItem href="/customers" icon={Users} label="Customers" />
+              <NavItem href="/vendors" icon={ShoppingBag} label="Vendors" />
+              <NavItem href="/" icon={UserCheck} label="Admin Operations" />
+              <NavItem href="/settings" icon={ShieldAlert} label="Admin Settings" />
+            </>
+          ) : isVendor ? (
             <>
               <NavItem href="/vendor/dashboard" icon={Home} label="Dashboard" />
               <NavItem href="/vendor/profile" icon={UserCog} label="My Profile" />
@@ -288,7 +340,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 </Avatar>
                 <div className="flex-1 min-w-0 text-left">
                   <p className="text-sm font-medium text-sidebar-foreground truncate">{user?.name || 'User'}</p>
-                  <p className="text-xs text-sidebar-foreground/70 truncate">{user?.email || 'user@example.com'}</p>
+                  <p className="text-xs text-sidebar-foreground/70 truncate">{user?.role || 'User'}</p>
                 </div>
                 <SettingsIcon className="h-4 w-4 text-sidebar-foreground/60" />
               </div>
@@ -331,12 +383,156 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </Sheet>
 
       <main className="flex-1 md:ml-64 h-screen flex flex-col transition-all duration-300 ease-in-out">
-        {/* Mobile Menu Toggle */}
-        <div className="md:hidden sticky top-0 z-20 bg-white border-b border-slate-200 px-4 py-3">
-          <Button variant="ghost" size="icon" onClick={() => setIsMobileOpen(true)} className="-ml-2">
-            <Menu className="h-5 w-5 text-slate-600" />
-          </Button>
-        </div>
+        {/* Header with Super Admin controls */}
+        <header className="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 py-2 flex items-center justify-between min-h-[56px]">
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" onClick={() => setIsMobileOpen(true)} className="md:hidden">
+              <Menu className="h-5 w-5 text-slate-600" />
+            </Button>
+          </div>
+
+          {isSuperAdmin && (
+            <div className="flex items-center gap-4">
+              {location.includes('/customers') && (
+                <div className="flex flex-col items-end gap-1">
+                  <span className="text-[10px] font-bold text-slate-500 uppercase">Select Customer</span>
+                  <Popover open={customerOpen} onOpenChange={setCustomerOpen}>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant="outline"
+                        role="combobox"
+                        aria-expanded={customerOpen}
+                        className="w-[250px] justify-between h-9 text-xs"
+                      >
+                        {selectedCustomer ? `${selectedCustomer.displayName} (${selectedCustomer.companyName})` : "Select All"}
+                        <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-[250px] p-0">
+                      <Command>
+                        <CommandInput placeholder="Search customers..." className="h-9" />
+                        <CommandList>
+                          <CommandEmpty>No customer found.</CommandEmpty>
+                          <CommandGroup>
+                            {customersData?.data?.map((customer: any) => (
+                              <CommandItem
+                                key={customer.id}
+                                value={`${customer.displayName} ${customer.companyName}`}
+                                onSelect={() => {
+                                  setSelectedCustomer(customer.id);
+                                  setCustomerOpen(false);
+                                }}
+                                className="text-xs"
+                              >
+                                <Check
+                                  className={cn(
+                                    "mr-2 h-4 w-4",
+                                    user?.selectedCustomerId === customer.id ? "opacity-100" : "opacity-0"
+                                  )}
+                                />
+                                <div>
+                                  <div className="font-medium">{customer.displayName}</div>
+                                  <div className="text-[10px] text-slate-500">{customer.companyName}</div>
+                                </div>
+                              </CommandItem>
+                            ))}
+                          </CommandGroup>
+                          <DropdownMenuSeparator />
+                          <CommandGroup>
+                            <CommandItem
+                              onSelect={() => {
+                                setSelectedCustomer(null);
+                                setCustomerOpen(false);
+                              }}
+                              className="text-xs"
+                            >
+                              <Check
+                                className={cn(
+                                  "mr-2 h-4 w-4",
+                                  !user?.selectedCustomerId ? "opacity-100" : "opacity-0"
+                                )}
+                              />
+                              Select All
+                            </CommandItem>
+                          </CommandGroup>
+                        </CommandList>
+                      </Command>
+                    </PopoverContent>
+                  </Popover>
+                </div>
+              )}
+
+              {location.includes('/vendors') && (
+                <div className="flex flex-col items-end gap-1">
+                  <span className="text-[10px] font-bold text-slate-500 uppercase">Select Vendor</span>
+                  <Popover open={vendorOpen} onOpenChange={setVendorOpen}>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant="outline"
+                        role="combobox"
+                        aria-expanded={vendorOpen}
+                        className="w-[250px] justify-between h-9 text-xs"
+                      >
+                        {selectedVendor ? `${selectedVendor.displayName} (${selectedVendor.companyName})` : "Select All"}
+                        <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-[250px] p-0">
+                      <Command>
+                        <CommandInput placeholder="Search vendors..." className="h-9" />
+                        <CommandList>
+                          <CommandEmpty>No vendor found.</CommandEmpty>
+                          <CommandGroup>
+                            {vendorsData?.data?.map((vendor: any) => (
+                              <CommandItem
+                                key={vendor.id}
+                                value={`${vendor.displayName} ${vendor.companyName}`}
+                                onSelect={() => {
+                                  setSelectedVendor(vendor.id);
+                                  setVendorOpen(false);
+                                }}
+                                className="text-xs"
+                              >
+                                <Check
+                                  className={cn(
+                                    "mr-2 h-4 w-4",
+                                    user?.selectedVendorId === vendor.id ? "opacity-100" : "opacity-0"
+                                  )}
+                                />
+                                <div>
+                                  <div className="font-medium">{vendor.displayName}</div>
+                                  <div className="text-[10px] text-slate-500">{vendor.companyName}</div>
+                                </div>
+                              </CommandItem>
+                            ))}
+                          </CommandGroup>
+                          <DropdownMenuSeparator />
+                          <CommandGroup>
+                            <CommandItem
+                              onSelect={() => {
+                                setSelectedVendor(null);
+                                setVendorOpen(false);
+                              }}
+                              className="text-xs"
+                            >
+                              <Check
+                                className={cn(
+                                  "mr-2 h-4 w-4",
+                                  !user?.selectedVendorId ? "opacity-100" : "opacity-0"
+                                )}
+                              />
+                              Select All
+                            </CommandItem>
+                          </CommandGroup>
+                        </CommandList>
+                      </Command>
+                    </PopoverContent>
+                  </Popover>
+                </div>
+              )}
+            </div>
+          )}
+        </header>
 
         <div className={cn("flex-1 min-h-0 overflow-y-auto scrollbar-hide", (location.includes("/products/new") || location.includes("/vendors/new") || location.includes("/vendors/") && location.includes("/edit") || (location.includes("/eway-bills") && !location.includes("/eway-bills/")) || location.includes("/purchase-orders/new") || (location.includes("/purchase-orders/") && location.includes("/edit")) || location.includes("/bills/new") || (location.includes("/bills/") && location.includes("/edit")) || location.includes("/payments-made/new") || (location.includes("/payments-made/") && location.includes("/edit")) || location.includes("/vendor-credits/new") || (location.includes("/vendor-credits/") && location.includes("/edit"))) ? "p-0" : "p-1 lg:p-2")}>
           {children}

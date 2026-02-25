@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
+import { useAuthStore } from "@/store/authStore";
 import {
   Plus,
   ChevronDown,
@@ -63,6 +64,7 @@ export default function Dashboard() {
   const [incomeExpenseMode, setIncomeExpenseMode] = useState<"accrual" | "cash">("accrual");
   const [fiscalYear] = useState("This Fiscal Year");
 
+  const { user } = useAuthStore();
   const { data: dashboardResponse, isLoading } = useQuery<{ success: boolean; data: DashboardData }>({
     queryKey: ['/api/dashboard'],
   });
