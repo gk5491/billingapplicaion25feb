@@ -1,6 +1,81 @@
 {
   "quotes": [
     {
+      "id": "1772013959518",
+      "quoteNumber": "QT-000034",
+      "referenceNumber": "",
+      "date": "2026-02-25",
+      "expiryDate": "",
+      "customerId": "7",
+      "customerName": "Mrs. Priyanka karanjewar",
+      "billingAddress": {
+        "street": "wakad road, kalewadi fhatta",
+        "city": "pune",
+        "state": "27",
+        "country": "India",
+        "pincode": "411433",
+        "attention": "kalewadi phata",
+        "phone": "",
+        "fax": ""
+      },
+      "shippingAddress": {
+        "street": "wakad road, kalewadi fhatta",
+        "city": "pune",
+        "state": "27",
+        "country": "India",
+        "pincode": "411433",
+        "attention": "kalewadi phata",
+        "phone": "",
+        "fax": ""
+      },
+      "salesperson": "",
+      "projectName": "",
+      "subject": "",
+      "placeOfSupply": "",
+      "pdfTemplate": "Standard Template",
+      "items": [
+        {
+          "id": "1",
+          "itemId": "1770351067854",
+          "name": "Laptop",
+          "description": "",
+          "quantity": 1,
+          "unit": "",
+          "rate": 15000,
+          "discount": 0,
+          "discountType": "percentage",
+          "tax": 18,
+          "taxName": "GST18",
+          "amount": 15000
+        }
+      ],
+      "subTotal": 15000,
+      "shippingCharges": 0,
+      "tdsType": "",
+      "tdsAmount": 0,
+      "cgst": 1350,
+      "sgst": 1350,
+      "igst": 0,
+      "adjustment": 0,
+      "total": 17700,
+      "customerNotes": "",
+      "termsAndConditions": "",
+      "status": "SENT",
+      "emailRecipients": [],
+      "createdAt": "2026-02-25T10:05:59.518Z",
+      "updatedAt": "2026-02-25T10:05:59.518Z",
+      "createdBy": "Admin User",
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-25T10:05:59.518Z",
+          "action": "created",
+          "description": "Quote created for ₹17,700",
+          "user": "Admin User"
+        }
+      ]
+    },
+    {
       "id": "1771232318189",
       "quoteNumber": "QT-000012",
       "referenceNumber": "",
@@ -1220,7 +1295,90 @@
         }
       ],
       "convertedTo": "invoice"
+    },
+    {
+      "id": "32",
+      "quoteNumber": "QT-000032",
+      "customerId": "2",
+      "customerName": "Mr. Ganesh K",
+      "billingAddress": {
+        "street": "Guruji chowwk, near demart",
+        "city": "Nanded",
+        "state": "MH",
+        "country": "India",
+        "pincode": "431892",
+        "attention": "",
+        "phone": "",
+        "fax": ""
+      },
+      "shippingAddress": {
+        "street": "Guruji chowwk, near demart",
+        "city": "Nanded",
+        "state": "MH",
+        "country": "India",
+        "pincode": "431892",
+        "attention": "",
+        "phone": "",
+        "fax": ""
+      },
+      "organizationId": "1",
+      "date": "2026-02-25T09:01:56.231Z",
+      "status": "Approved",
+      "items": [
+        {
+          "id": "1",
+          "name": "phone",
+          "description": "ajfa",
+          "quantity": 1,
+          "rate": 20000,
+          "amount": 20000,
+          "unit": "pcs"
+        }
+      ],
+      "subTotal": 20000,
+      "total": 20000,
+      "createdAt": "2026-02-25T09:01:56.231Z",
+      "updatedAt": "2026-02-25T09:02:36.119Z",
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-25T09:02:09.326Z",
+          "action": "sent",
+          "description": "Quote has been sent to customer",
+          "user": "Admin User"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-25T09:02:36.119Z",
+          "action": "converted",
+          "description": "Converted to Invoice INV-00026",
+          "user": "Admin User",
+          "link": "/invoices/1772010156119"
+        }
+      ],
+      "convertedTo": "invoice"
+    },
+    {
+      "id": "33",
+      "quoteNumber": "QT-000033",
+      "customerId": "2",
+      "customerName": "Mr. Ganesh K",
+      "date": "2026-02-25T09:31:21.171Z",
+      "status": "Draft",
+      "items": [
+        {
+          "id": "1",
+          "name": "Mouse",
+          "description": "Wireless Mouse ",
+          "quantity": 11,
+          "rate": 0,
+          "amount": 0,
+          "unit": "pcs"
+        }
+      ],
+      "total": 0,
+      "createdAt": "2026-02-25T09:31:21.172Z"
     }
   ],
-  "nextQuoteNumber": 32
+  "nextQuoteNumber": 35
 }

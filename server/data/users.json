@@ -67,6 +67,13 @@
       "name": "Prajwal K",
       "role": "vendor",
       "id": "bf9abd86-7e4c-4165-aae6-f8f35d336406"
+    },
+    {
+      "username": "accounts@technovasolutions.in",
+      "password": "password",
+      "name": "TechNova Solutions Pvt Ltd",
+      "role": "customer",
+      "id": "a6f45ced-8b0a-44b9-899b-cb74e4045099"
     }
   ]
 }

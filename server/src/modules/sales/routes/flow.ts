@@ -26,8 +26,14 @@ export const createFlowRouter = (db: any) => {
     } = db;
 
     // Helper to find all customers by userId or email
-    const findAllCustomers = (customersData: any, user: any) => {
+    const findAllCustomers = (customersData: any, user: any, requestedCustomerId?: string) => {
         if (!user) return [];
+
+        // If super admin and a specific customer is requested
+        if (user.role === 'super_admin' && requestedCustomerId) {
+            return customersData.customers.filter((c: any) => String(c.id) === String(requestedCustomerId));
+        }
+
         const userEmail = String(user.email || user.username || "").toLowerCase();
         const userId = String(user.id);
 
@@ -39,8 +45,8 @@ export const createFlowRouter = (db: any) => {
     };
 
     // Helper to find a primary customer profile (the first one found)
-    const findCustomer = (customersData: any, user: any) => {
-        const customers = findAllCustomers(customersData, user);
+    const findCustomer = (customersData: any, user: any, requestedCustomerId?: string) => {
+        const customers = findAllCustomers(customersData, user, requestedCustomerId);
         return customers.length > 0 ? customers[0] : null;
     };
 
@@ -50,7 +56,7 @@ export const createFlowRouter = (db: any) => {
             const { name, phone, address, companyName, billingAddress, shippingAddress, gstin, placeOfSupply, customerType } = req.body;
             const customersData = readCustomersData();
 
-            let customer = findCustomer(customersData, req.user);
+            let customer = findCustomer(customersData, req.user, req.query.customerId as string | undefined);
             let customerIndex = customer ? customersData.customers.findIndex((c: any) => c.id === customer.id) : -1;
 
             const customerData = {
@@ -97,7 +103,7 @@ export const createFlowRouter = (db: any) => {
     flowRouter.get('/profile', authenticate, requireRole(UserRole.CUSTOMER), async (req: AuthenticatedRequest, res: Response) => {
         try {
             const customersData = readCustomersData();
-            const customer = findCustomer(customersData, req.user);
+            const customer = findCustomer(customersData, req.user, req.query.customerId as string | undefined);
 
             if (!customer) {
                 return res.status(404).json({ success: false, message: "Profile not found" });
@@ -105,6 +111,79 @@ export const createFlowRouter = (db: any) => {
             res.json({ success: true, data: customer });
         } catch (error) {
             res.status(500).json({ success: false, message: "Failed to fetch profile" });
+        }
+    });
+
+    // Customer Dashboard Stats
+    flowRouter.get('/customer-dashboard', authenticate, requireRole(UserRole.CUSTOMER), async (req: AuthenticatedRequest, res: Response) => {
+        try {
+            const customersData = readCustomersData();
+            const customer = findCustomer(customersData, req.user, req.query.customerId as string | undefined);
+
+            if (!customer) {
+                return res.json({
+                    success: true,
+                    data: {
+                        outstandingReceivables: 0,
+                        unusedCredits: 0,
+                        totalInvoices: 0,
+                        pendingQuotes: 0,
+                        recentActivities: []
+                    }
+                });
+            }
+
+            const invoicesData = readInvoicesData();
+            const quotesData = readQuotesData();
+            const paymentsData = readPaymentsReceivedData();
+
+            const myInvoices = invoicesData.invoices.filter((inv: any) => String(inv.customerId) === String(customer.id) && inv.status !== 'Draft');
+            const myQuotes = quotesData.quotes.filter((q: any) => String(q.customerId) === String(customer.id) && q.status !== 'Draft');
+            const myPayments = paymentsData.paymentsReceived.filter((p: any) => String(p.customerId) === String(customer.id));
+
+            // Outstanding Receivables (unpaid or partially paid invoices)
+            const outstandingReceivables = myInvoices.reduce((sum: number, inv: any) => {
+                const total = Number(inv.total || inv.amount || 0);
+                const paid = Number(inv.amountPaid || 0);
+                return inv.status !== 'Paid' ? sum + Math.max(0, total - paid) : sum;
+            }, 0);
+
+            // Unused Credits (payments without fully allocated invoices)
+            const unusedCredits = myPayments.reduce((sum: number, p: any) => sum + Number(p.unusedAmount || 0), 0);
+
+            // Pending Quotes
+            const pendingQuotes = myQuotes.filter((q: any) => ['Draft', 'Sent', 'Requested'].includes(q.status)).length;
+
+            // Recent Activities
+            const activities: any[] = [];
+
+            // Add latest 3 invoices to activity
+            myInvoices.sort((a: any, b: any) => new Date(b.createdAt || b.date).getTime() - new Date(a.createdAt || a.date).getTime())
+                .slice(0, 3)
+                .forEach((inv: any) => {
+                    activities.push({
+                        id: `inv-${inv.id}`,
+                        date: inv.createdAt || inv.date,
+                        description: `Invoice ${inv.invoiceNumber} created for ₹${Number(inv.total).toLocaleString('en-IN')}`
+                    });
+                });
+
+            // Sort activities by date desc
+            activities.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+            res.json({
+                success: true,
+                data: {
+                    outstandingReceivables,
+                    unusedCredits,
+                    totalInvoices: myInvoices.length,
+                    pendingQuotes,
+                    recentActivities: activities.slice(0, 5)
+                }
+            });
+        } catch (error) {
+            console.error("Dashboard error:", error);
+            res.status(500).json({ success: false, message: "Failed to fetch dashboard data" });
         }
     });
 
@@ -118,7 +197,7 @@ export const createFlowRouter = (db: any) => {
             const customersData = readCustomersData();
             const salesOrdersData = readSalesOrdersData();
 
-            const customer = findCustomer(customersData, req.user);
+            const customer = findCustomer(customersData, req.user, req.query.customerId as string | undefined);
 
             if (!customer) {
                 return res.status(400).json({ success: false, message: "Please complete your profile first" });
@@ -200,7 +279,7 @@ export const createFlowRouter = (db: any) => {
         try {
             const quotesData = readQuotesData();
             const customersData = readCustomersData();
-            const customers = findAllCustomers(customersData, req.user);
+            const customers = findAllCustomers(customersData, req.user, req.query.customerId as string | undefined);
 
             if (customers.length === 0) {
                 return res.json({ success: true, data: [] });
@@ -253,7 +332,7 @@ export const createFlowRouter = (db: any) => {
             const { id } = req.params;
             const quotesData = readQuotesData();
             const customersData = readCustomersData();
-            const customer = findCustomer(customersData, req.user);
+            const customer = findCustomer(customersData, req.user, req.query.customerId as string | undefined);
 
             if (!customer) {
                 return res.status(403).json({ success: false, message: "Unauthorized" });
@@ -307,7 +386,7 @@ export const createFlowRouter = (db: any) => {
         try {
             const salesOrdersData = db.readSalesOrdersData();
             const customersData = readCustomersData();
-            const customer = findCustomer(customersData, req.user);
+            const customer = findCustomer(customersData, req.user, req.query.customerId as string | undefined);
 
             if (!customer) return res.json({ success: true, data: [] });
 
@@ -472,7 +551,7 @@ export const createFlowRouter = (db: any) => {
         try {
             const invoicesData = readInvoicesData();
             const customersData = readCustomersData();
-            const customers = findAllCustomers(customersData, req.user);
+            const customers = findAllCustomers(customersData, req.user, req.query.customerId as string | undefined);
 
             console.log('=== INVOICE ENDPOINT DEBUG ===');
             console.log('User ID:', req.user?.id);
@@ -518,7 +597,7 @@ export const createFlowRouter = (db: any) => {
             const { id } = req.params;
             const invoicesData = readInvoicesData();
             const customersData = readCustomersData();
-            const customer = findCustomer(customersData, req.user);
+            const customer = findCustomer(customersData, req.user, req.query.customerId as string | undefined);
 
             if (!customer) {
                 return res.status(403).json({ success: false, message: "Unauthorized" });
@@ -545,7 +624,7 @@ export const createFlowRouter = (db: any) => {
         try {
             const paymentsData = readPaymentsReceivedData();
             const customersData = readCustomersData();
-            const customers = findAllCustomers(customersData, req.user);
+            const customers = findAllCustomers(customersData, req.user, req.query.customerId as string | undefined);
 
             if (customers.length === 0) {
                 return res.json({ success: true, data: [] });
@@ -577,7 +656,7 @@ export const createFlowRouter = (db: any) => {
 
             const invoicesData = readInvoicesData();
             const customersData = readCustomersData();
-            const customer = findCustomer(customersData, req.user);
+            const customer = findCustomer(customersData, req.user, req.query.customerId as string | undefined);
 
             if (!customer) {
                 return res.status(400).json({ success: false, message: "Please complete your profile first" });
@@ -672,7 +751,7 @@ export const createFlowRouter = (db: any) => {
         try {
             const paymentsReceivedData = readPaymentsReceivedData();
             const customersData = readCustomersData();
-            const customer = findCustomer(customersData, req.user);
+            const customer = findCustomer(customersData, req.user, req.query.customerId as string | undefined);
 
             if (!customer) {
                 return res.status(400).json({ success: false, message: "Please complete your profile first" });
@@ -827,7 +906,7 @@ export const createFlowRouter = (db: any) => {
             // Log for debugging
             console.log("Fetching requests for user:", req.user?.id, req.user?.email);
 
-            const customer = findCustomer(customersData, req.user);
+            const customer = findCustomer(customersData, req.user, req.query.customerId as string | undefined);
 
             if (!customer) {
                 console.log("Customer profile not found for user:", req.user?.id);

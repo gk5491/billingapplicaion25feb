@@ -1484,6 +1484,116 @@
         }
       ],
       "paymentReceiptStatus": "Pending Verification"
+    },
+    {
+      "id": "1772010735561",
+      "vendorId": "4",
+      "vendorName": "priyanka k",
+      "billNumber": "18",
+      "orderNumber": "PO-2025-0015",
+      "billDate": "2026-02-25",
+      "dueDate": "2026-02-25",
+      "paymentTerms": "Due on Receipt",
+      "reverseCharge": false,
+      "subject": "Bill for Purchase Order #PO-2025-0015",
+      "notes": "",
+      "items": [
+        {
+          "id": "item-1772010711842-0",
+          "itemName": "phone",
+          "itemId": "1772010704709",
+          "description": "smart phone",
+          "account": "cost_of_goods",
+          "quantity": 3,
+          "rate": 25000,
+          "tax": "IGST18",
+          "taxAmount": 13500,
+          "customerDetails": "none",
+          "amount": 75000,
+          "availableQuantity": 10,
+          "unit": "pcs",
+          "hsnSac": "EW2347"
+        }
+      ],
+      "subTotal": 75000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 13500,
+      "tcsType": "TCS",
+      "tcsCategory": "none",
+      "tcsValue": 0,
+      "tdsValue": 0,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 88500,
+      "purchaseOrderId": "1772010558409",
+      "selectedPurchaseOrderId": "1772010558409",
+      "attachments": [],
+      "tcsAmount": 0,
+      "tdsAmount": 0,
+      "balanceDue": 88000,
+      "status": "PARTIALLY_PAID",
+      "createdBy": "vendor",
+      "createdAt": "2026-02-25T09:12:15.561Z",
+      "updatedAt": "2026-02-25T09:13:38.386Z",
+      "activityLogs": [
+        {
+          "id": "1772010756326",
+          "timestamp": "2026-02-25T09:12:36.326Z",
+          "action": "approved",
+          "description": "Bill approved by Admin",
+          "user": "Admin"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-25T09:12:46.230Z",
+          "action": "payment",
+          "description": "Payment of ₹500 recorded",
+          "user": "Admin User"
+        },
+        {
+          "id": "1772010814609",
+          "timestamp": "2026-02-25T09:13:34.606Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1772010814704",
+          "timestamp": "2026-02-25T09:13:34.701Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1772010818303",
+          "timestamp": "2026-02-25T09:13:38.300Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Verified)",
+          "user": "Vendor"
+        },
+        {
+          "id": "1772010818389",
+          "timestamp": "2026-02-25T09:13:38.386Z",
+          "action": "receipt_sent",
+          "description": "Payment receipt updated by vendor (Status: Pending Verification)",
+          "user": "Vendor"
+        }
+      ],
+      "paymentsRecorded": [
+        {
+          "paymentId": "direct-1772010766230",
+          "paymentNumber": "PM-00102",
+          "amount": 500,
+          "date": "2026-02-25",
+          "mode": "Cash"
+        }
+      ],
+      "amountPaid": 500,
+      "paymentReceiptStatus": "Pending Verification"
     }
   ],
   "nextBillNumber": 18,

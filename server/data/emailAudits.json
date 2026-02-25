@@ -271,6 +271,32 @@
       "sentAt": "2026-02-25T04:39:31.472Z",
       "providerMessageId": "mock-1771994371462-4b2mbw1",
       "providerResponse": "\"250 2.0.0 OK (Mock)\""
+    },
+    {
+      "id": "c698810d-8ecd-4b32-8aa5-18f3b5fc0fd9",
+      "triggerId": "ef38172f-0030-4bd1-9d99-04a8021de193",
+      "toAddresses": "[\"ganeshkale5491@gmail.com\"]",
+      "subject": "Quotation QT-000032 from Cybaem Tech",
+      "status": "sent",
+      "attempts": 0,
+      "createdAt": "2026-02-25T09:02:14.359Z",
+      "updatedAt": "2026-02-25T09:02:14.370Z",
+      "sentAt": "2026-02-25T09:02:14.370Z",
+      "providerMessageId": "mock-1772010134366-78tqj4n",
+      "providerResponse": "\"250 2.0.0 OK (Mock)\""
+    },
+    {
+      "id": "f1c79dfb-e5f1-447e-a57a-5f63804e3db4",
+      "triggerId": "8fce4412-c767-48b9-b067-161cfd6339ac",
+      "toAddresses": "[\"accounts@technovasolutions.in\"]",
+      "subject": "Welcome to Cybaem Tech",
+      "status": "sent",
+      "attempts": 0,
+      "createdAt": "2026-02-25T09:50:50.113Z",
+      "updatedAt": "2026-02-25T09:50:50.191Z",
+      "sentAt": "2026-02-25T09:50:50.185Z",
+      "providerMessageId": "mock-1772013050148-5kysmbh",
+      "providerResponse": "\"250 2.0.0 OK (Mock)\""
     }
   ]
 }

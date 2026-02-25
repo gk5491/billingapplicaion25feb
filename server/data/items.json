@@ -87,22 +87,6 @@
       "preferredVendor": ""
     },
     {
-      "id": "1771388740829",
-      "name": "Billing application software",
-      "description": "application",
-      "type": "goods",
-      "usageUnit": "pcs",
-      "rate": "0",
-      "purchaseRate": "0",
-      "taxPreference": "taxable",
-      "intraStateTax": "GST18",
-      "interStateTax": "IGST18",
-      "isActive": true,
-      "organizationId": "1",
-      "createdAt": "2026-02-18T04:25:40.829Z",
-      "updatedAt": "2026-02-18T04:25:40.829Z"
-    },
-    {
       "id": "1771395226932",
       "name": "phone",
       "description": "ajfa",
@@ -123,6 +107,22 @@
       "salesAccount": "sales",
       "purchaseAccount": "cost_of_goods",
       "preferredVendor": ""
+    },
+    {
+      "id": "1772011915386",
+      "name": "Mouse",
+      "description": "Wireless Mouse ",
+      "type": "goods",
+      "usageUnit": "pcs",
+      "rate": "0",
+      "purchaseRate": "0",
+      "taxPreference": "taxable",
+      "intraStateTax": "GST18",
+      "interStateTax": "IGST18",
+      "isActive": true,
+      "organizationId": "1",
+      "createdAt": "2026-02-25T09:31:55.386Z",
+      "updatedAt": "2026-02-25T09:31:55.386Z"
     }
   ]
 }

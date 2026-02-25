@@ -376,7 +376,70 @@
       "userId": "f1d60796-d246-4b62-8d84-dc3f6a477a16",
       "address": "wakad road, kalewadi fhatta, pune",
       "updatedAt": "2026-02-18T03:53:24.015Z"
+    },
+    {
+      "id": "8",
+      "name": "TechNova Solutions Pvt Ltd",
+      "displayName": "TechNova Solutions Pvt Ltd",
+      "salutation": "mr",
+      "firstName": "Rahul",
+      "lastName": "Sharma",
+      "companyName": "TechNova Solutions Pvt Ltd",
+      "email": "accounts@technovasolutions.in",
+      "password": "password",
+      "phone": "020-45678901",
+      "workPhone": "020-45678901",
+      "mobile": "9876543210",
+      "language": "English",
+      "gstTreatment": "unregistered_business",
+      "gstin": "27ABCDE1234F1Z5",
+      "receivables": "0.00",
+      "avatar": "TE",
+      "pan": "ABCDE1234F",
+      "customerType": "business",
+      "status": "active",
+      "billingAddress": {
+        "street": "Office No. 402, 4th Floor, Business Square",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "country": "India",
+        "pincode": "411045"
+      },
+      "shippingAddress": {
+        "street": "Office No. 402, 4th Floor, Business Square",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "country": "India",
+        "pincode": "411045"
+      },
+      "currency": "INR",
+      "openingBalance": "0",
+      "paymentTerms": "due_on_receipt",
+      "placeOfSupply": "27 - Maharashtra",
+      "taxPreference": "taxable",
+      "exemptionReason": "",
+      "portalStatus": "disabled",
+      "remarks": "",
+      "tags": [],
+      "contactPersons": [
+        {
+          "salutation": "mr",
+          "firstName": "Soham",
+          "lastName": "Kale",
+          "email": "soham@gmail.com",
+          "workPhone": "820432234",
+          "mobile": "820432234"
+        }
+      ],
+      "communicationPreferences": {
+        "invoiceReminders": false,
+        "recurringInvoiceAutoEmail": false,
+        "paymentReceipts": false,
+        "portalNotifications": false
+      },
+      "createdAt": "2026-02-25T09:50:45.073Z",
+      "userId": "a6f45ced-8b0a-44b9-899b-cb74e4045099"
     }
   ],
-  "nextCustomerId": 8
+  "nextCustomerId": 9
 }

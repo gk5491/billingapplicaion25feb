@@ -1,6 +1,81 @@
 {
   "purchaseOrders": [
     {
+      "id": "1772010558409",
+      "purchaseOrderNumber": "PO-2025-0015",
+      "referenceNumber": "",
+      "date": "2026-02-25",
+      "deliveryDate": "",
+      "vendorId": "4",
+      "vendorName": "priyanka k",
+      "vendorAddress": {
+        "street1": "Kalwadi Phata",
+        "street2": "PCMC",
+        "city": "Pune",
+        "state": "[MH] - Maharashtra",
+        "pinCode": "41106",
+        "countryRegion": "India"
+      },
+      "deliveryAddress": {
+        "attention": "",
+        "street1": "",
+        "street2": "",
+        "city": "",
+        "state": "",
+        "pinCode": "",
+        "countryRegion": "India"
+      },
+      "deliveryAddressType": "organization",
+      "paymentTerms": "Due on Receipt",
+      "shipmentPreference": "",
+      "reverseCharge": false,
+      "items": [
+        {
+          "id": "1",
+          "itemId": "1771395226932",
+          "itemName": "phone",
+          "description": "smart phone",
+          "account": "cost_of_goods",
+          "quantity": 3,
+          "rate": 25000,
+          "tax": "gst_18",
+          "taxAmount": 13500,
+          "amount": 88500
+        }
+      ],
+      "subTotal": 75000,
+      "discountType": "percent",
+      "discountValue": 0,
+      "discountAmount": 0,
+      "taxType": "TDS",
+      "taxCategory": "none",
+      "taxAmount": 13500,
+      "adjustment": 0,
+      "adjustmentDescription": "",
+      "total": 88500,
+      "notes": "",
+      "termsAndConditions": "",
+      "attachments": [],
+      "status": "Accepted",
+      "receiveStatus": "YET TO BE RECEIVED",
+      "billedStatus": "YET TO BE BILLED",
+      "pdfTemplate": "Standard Template",
+      "createdAt": "2026-02-25T09:09:18.409Z",
+      "updatedAt": "2026-02-25T09:09:18.409Z",
+      "createdBy": "Admin User",
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-25T09:09:18.409Z",
+          "action": "created",
+          "description": "Purchase Order created for ₹88,500",
+          "user": "Admin User"
+        }
+      ],
+      "acceptedAt": "2026-02-25T09:09:36.344Z",
+      "acceptedBy": "priyanka k"
+    },
+    {
       "id": "1771994572954",
       "purchaseOrderNumber": "PO-2025-0014",
       "referenceNumber": "",
@@ -894,5 +969,5 @@
       "balanceDue": 17700
     }
   ],
-  "nextPurchaseOrderNumber": 15
+  "nextPurchaseOrderNumber": 16
 }

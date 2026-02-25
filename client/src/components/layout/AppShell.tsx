@@ -261,7 +261,34 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <>
               <NavItem href="/" icon={Home} label="Super Admin Dashboard" />
 
-              <div className="px-3 py-2 mt-2 text-[10px] font-bold text-sidebar-foreground/40 uppercase tracking-wider">
+              <div className="px-3 py-2 mt-4 text-[10px] font-bold text-sidebar-foreground/40 uppercase tracking-wider">
+                Customer Portal
+              </div>
+              <CollapsibleNavItem id="customer-portal" icon={Users} label="Customer Views" openMenu={openMenu} onMenuChange={setOpenMenu}>
+                <NavItem href="/customer-dashboard" label="Dashboard" indent />
+                <NavItem href="/customer/profile" label="My Profile" indent />
+                <NavItem href="/customer/request" label="Request Items" indent />
+                <NavItem href="/customer/quotes" label="My Quotes" indent />
+                <NavItem href="/customer/sales-orders" label="My Sales Orders" indent />
+                <NavItem href="/customer/invoices" label="My Invoices" indent />
+                <NavItem href="/customer/payment-history" label="Payments" indent />
+                <NavItem href="/customer/receipts" label="My Receipts" indent />
+              </CollapsibleNavItem>
+
+              <div className="px-3 py-2 mt-4 text-[10px] font-bold text-sidebar-foreground/40 uppercase tracking-wider">
+                Vendor Portal
+              </div>
+              <CollapsibleNavItem id="vendor-portal" icon={Store} label="Vendor Views" openMenu={openMenu} onMenuChange={setOpenMenu}>
+                <NavItem href="/vendor/dashboard" label="Dashboard" indent />
+                <NavItem href="/vendor/profile" label="My Profile" indent />
+                <NavItem href="/vendor/items" label="Items" indent />
+                <NavItem href="/vendor/purchase-orders" label="Purchase Orders" indent />
+                <NavItem href="/vendor/bills" label="Bills" indent />
+                <NavItem href="/vendor/payment-history" label="Payments" indent />
+                <NavItem href="/vendor/receipts" label="Receipts" indent />
+              </CollapsibleNavItem>
+
+              <div className="px-3 py-2 mt-4 text-[10px] font-bold text-sidebar-foreground/40 uppercase tracking-wider">
                 Admin Functions
               </div>
               <CollapsibleNavItem id="admin-items" icon={Package} label="Items" openMenu={openMenu} onMenuChange={setOpenMenu}>
@@ -290,33 +317,6 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <NavItem href="/banking" icon={Building2} label="Banking (TBD)" />
               <NavItem href="/reports" icon={BarChart3} label="Reports" />
               <NavItem href="/settings" icon={ShieldAlert} label="Admin Settings" />
-
-              <div className="px-3 py-2 mt-4 text-[10px] font-bold text-sidebar-foreground/40 uppercase tracking-wider">
-                Customer Portal
-              </div>
-              <CollapsibleNavItem id="customer-portal" icon={Users} label="Customer Views" openMenu={openMenu} onMenuChange={setOpenMenu}>
-                <NavItem href="/customer-dashboard" label="Dashboard" indent />
-                <NavItem href="/customer/profile" label="My Profile" indent />
-                <NavItem href="/customer/request" label="Request Items" indent />
-                <NavItem href="/customer/quotes" label="My Quotes" indent />
-                <NavItem href="/customer/sales-orders" label="My Sales Orders" indent />
-                <NavItem href="/customer/invoices" label="My Invoices" indent />
-                <NavItem href="/customer/payment-history" label="Payment History" indent />
-                <NavItem href="/customer/receipts" label="My Receipts" indent />
-              </CollapsibleNavItem>
-
-              <div className="px-3 py-2 mt-4 text-[10px] font-bold text-sidebar-foreground/40 uppercase tracking-wider">
-                Vendor Portal
-              </div>
-              <CollapsibleNavItem id="vendor-portal" icon={Store} label="Vendor Views" openMenu={openMenu} onMenuChange={setOpenMenu}>
-                <NavItem href="/vendor/dashboard" label="Dashboard" indent />
-                <NavItem href="/vendor/profile" label="My Profile" indent />
-                <NavItem href="/vendor/items" label="Items" indent />
-                <NavItem href="/vendor/purchase-orders" label="Purchase Orders" indent />
-                <NavItem href="/vendor/bills" label="Bills" indent />
-                <NavItem href="/vendor/payment-history" label="Payment History" indent />
-                <NavItem href="/vendor/receipts" label="Receipts" indent />
-              </CollapsibleNavItem>
             </>
           ) : isVendor ? (
             <>
@@ -325,7 +325,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <NavItem href="/vendor/items" icon={Package} label="Items" />
               <NavItem href="/vendor/purchase-orders" icon={ShoppingBag} label="Purchase Orders" />
               <NavItem href="/vendor/bills" icon={FileText} label="Bills" />
-              <NavItem href="/vendor/payment-history" icon={History} label="Payment History" />
+              <NavItem href="/vendor/payment-history" icon={History} label="Payments" />
               <NavItem href="/vendor/receipts" icon={FileCheck} label="Receipts" />
             </>
           ) : isCustomer ? (
@@ -336,7 +336,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <NavItem href="/customer/quotes" icon={FileText} label="My Quotes" />
               <NavItem href="/customer/sales-orders" icon={ShoppingCart} label="My Sales Orders" />
               <NavItem href="/customer/invoices" icon={FileText} label="My Invoices" />
-              <NavItem href="/customer/payment-history" icon={History} label="Payment History" />
+              <NavItem href="/customer/payment-history" icon={History} label="Payments" />
               <NavItem href="/customer/receipts" icon={FileCheck} label="My Receipts" />
             </>
           ) : (

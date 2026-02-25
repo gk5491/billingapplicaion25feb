@@ -170,6 +170,19 @@
       "recipient": "customer@example.com",
       "fromEmail": "billing@example.com",
       "sentAt": "2026-02-24T05:11:33.266Z"
+    },
+    {
+      "id": "cq6yciifx",
+      "customerId": "2",
+      "transactionId": "32",
+      "transactionType": "quote",
+      "type": "manual",
+      "status": "sent",
+      "subject": "Quote QT-000032 from our company",
+      "body": "Please find the attached quote QT-000032 for your review.",
+      "recipient": "customer@example.com",
+      "fromEmail": "billing@example.com",
+      "sentAt": "2026-02-25T09:02:09.317Z"
     }
   ]
 }

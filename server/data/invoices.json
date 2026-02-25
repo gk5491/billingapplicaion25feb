@@ -1,6 +1,82 @@
 {
   "invoices": [
     {
+      "id": "1772010156119",
+      "invoiceNumber": "INV-00026",
+      "referenceNumber": "",
+      "date": "2026-02-25",
+      "dueDate": "2026-03-27",
+      "customerId": "2",
+      "customerName": "Mr. Ganesh K",
+      "billingAddress": {
+        "street": "Guruji chowwk, near demart",
+        "city": "Nanded",
+        "state": "MH",
+        "country": "India",
+        "pincode": "431892",
+        "attention": "",
+        "phone": "",
+        "fax": ""
+      },
+      "shippingAddress": {
+        "street": "Guruji chowwk, near demart",
+        "city": "Nanded",
+        "state": "MH",
+        "country": "India",
+        "pincode": "431892",
+        "attention": "",
+        "phone": "",
+        "fax": ""
+      },
+      "paymentTerms": "Net 30",
+      "items": [
+        {
+          "id": "1",
+          "name": "phone",
+          "description": "ajfa",
+          "quantity": 1,
+          "rate": 20000,
+          "amount": 20000,
+          "unit": "pcs"
+        }
+      ],
+      "subTotal": 20000,
+      "total": 20000,
+      "amountPaid": 10000,
+      "balanceDue": 10000,
+      "status": "Partially Paid",
+      "sourceType": "quote",
+      "sourceId": "32",
+      "sourceNumber": "QT-000032",
+      "createdAt": "2026-02-25T09:02:36.119Z",
+      "updatedAt": "2026-02-25T09:02:44.285Z",
+      "createdBy": "Admin User",
+      "payments": [],
+      "activityLogs": [
+        {
+          "id": "1",
+          "timestamp": "2026-02-25T09:02:36.119Z",
+          "action": "created",
+          "description": "Invoice created from Quote QT-000032",
+          "user": "Admin User"
+        },
+        {
+          "id": "2",
+          "timestamp": "2026-02-25T09:02:44.285Z",
+          "action": "sent",
+          "description": "Invoice has been sent",
+          "user": "Admin User"
+        },
+        {
+          "id": "3",
+          "timestamp": "2026-02-25T09:05:09.446Z",
+          "action": "payment_recorded",
+          "description": "Payment of ₹10,000 recorded and awaiting verification",
+          "user": "Customer Ganesh"
+        }
+      ]
+    },
+    {
       "id": "1771909918541",
       "invoiceNumber": "INV-00025",
       "referenceNumber": "",
@@ -1984,5 +2060,5 @@
       ]
     }
   ],
-  "nextInvoiceNumber": 26
+  "nextInvoiceNumber": 27
 }

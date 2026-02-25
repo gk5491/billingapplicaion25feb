@@ -1064,7 +1064,39 @@
       "updatedAt": "2026-02-23T05:28:23.322Z",
       "verifiedAt": "2026-02-23T05:28:23.322Z",
       "verifiedBy": "Admin"
+    },
+    {
+      "id": "1772010309444",
+      "paymentNumber": "PAY-117",
+      "date": "2026-02-25T09:05:00.878Z",
+      "referenceNumber": "",
+      "customerId": "2",
+      "customerName": "Mr. Ganesh K",
+      "customerEmail": "ganeshkale5491@gmail.com",
+      "invoices": [
+        {
+          "id": "1772010156119",
+          "invoiceNumber": "INV-00026",
+          "amountApplied": 10000
+        }
+      ],
+      "mode": "Bank Transfer",
+      "depositTo": "Undeposited Funds",
+      "amount": 10000,
+      "unusedAmount": 0,
+      "bankCharges": 0,
+      "tax": "None",
+      "taxAmount": 0,
+      "notes": "",
+      "attachments": [],
+      "sendThankYou": true,
+      "status": "Verified",
+      "paymentType": "Customer Payment",
+      "createdAt": "2026-02-25T09:05:09.444Z",
+      "updatedAt": "2026-02-25T09:05:24.027Z",
+      "verifiedAt": "2026-02-25T09:05:24.027Z",
+      "verifiedBy": "Admin"
     }
   ],
-  "nextPaymentNumber": 117
+  "nextPaymentNumber": 118
 }

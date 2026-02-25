@@ -69,7 +69,22 @@
       "status": "Approved",
       "createdAt": "2026-02-18T06:12:59.964Z",
       "rejectionReason": ""
+    },
+    {
+      "id": "6",
+      "customerId": "2",
+      "customerName": "Mr. Ganesh K",
+      "customerEmail": "ganeshkale5491@gmail.com",
+      "companyName": "TCS",
+      "contactNumber": "4214121412",
+      "itemName": "Mouse",
+      "description": "Wireless Mouse ",
+      "quantity": "11",
+      "requestType": "quote",
+      "status": "Approved",
+      "createdAt": "2026-02-25T09:31:21.168Z",
+      "rejectionReason": ""
     }
   ],
-  "nextRequestId": 6
+  "nextRequestId": 7
 }

@@ -119,6 +119,36 @@
       "isActive": true,
       "createdAt": "2026-02-25T04:24:23.426Z",
       "updatedAt": "2026-02-25T04:24:23.426Z"
+    },
+    {
+      "name": "phone",
+      "type": "goods",
+      "sku": "",
+      "hsnSac": "EW2347",
+      "usageUnit": "",
+      "unit": "pcs",
+      "rate": "20000",
+      "purchaseRate": "25000",
+      "description": "",
+      "salesDescription": "",
+      "purchaseDescription": "",
+      "taxPreference": "taxable",
+      "taxable": true,
+      "intraStateTax": "",
+      "interStateTax": "",
+      "salesAccount": "",
+      "purchaseAccount": "",
+      "incomeAccount": "Sales",
+      "expenseAccount": "Cost of Goods Sold",
+      "availableQuantity": 7,
+      "trackInventory": true,
+      "inventoryAccount": "Inventory Asset",
+      "reorderPoint": 2,
+      "id": "1772010704709",
+      "vendorId": "4",
+      "isActive": true,
+      "createdAt": "2026-02-25T09:11:44.710Z",
+      "updatedAt": "2026-02-25T09:11:44.710Z"
     }
   ]
 }

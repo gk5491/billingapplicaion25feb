@@ -770,7 +770,42 @@
       "paymentReceiptStatus": "Pending Verification",
       "vendorStatus": "Pending Verification",
       "receiptSentAt": "2026-02-25T04:39:18.145Z"
+    },
+    {
+      "id": "pm-1772010766234",
+      "paymentNumber": "PM-00102",
+      "vendorId": "4",
+      "vendorName": "priyanka k",
+      "gstTreatment": "",
+      "sourceOfSupply": "",
+      "destinationOfSupply": "",
+      "descriptionOfSupply": "",
+      "paymentAmount": 500,
+      "reverseCharge": false,
+      "tds": "",
+      "paymentDate": "2026-02-25",
+      "paymentMode": "Cash",
+      "paidThrough": "Petty Cash",
+      "depositTo": "prepaid_expenses",
+      "reference": "",
+      "notes": "Payment for Bill #18",
+      "billPayments": {
+        "1772010735561": {
+          "billId": "1772010735561",
+          "billNumber": "18",
+          "billAmount": 88500,
+          "amountPaid": 500
+        }
+      },
+      "paymentType": "bill_payment",
+      "paymentSource": "record_payment",
+      "status": "PAID",
+      "createdAt": "2026-02-25T09:12:46.230Z",
+      "updatedAt": "2026-02-25T09:13:38.386Z",
+      "paymentReceiptStatus": "Pending Verification",
+      "vendorStatus": "Pending Verification",
+      "receiptSentAt": "2026-02-25T09:13:38.386Z"
     }
   ],
-  "nextPaymentNumber": 102
+  "nextPaymentNumber": 103
 }
