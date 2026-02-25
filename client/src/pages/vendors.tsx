@@ -4,6 +4,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useLocation } from "wouter";
 import { useOrganization } from "@/context/OrganizationContext";
 import { useBranding } from "@/hooks/use-branding";
+import { useAuthStore } from "@/store/authStore";
 import { cn } from "@/lib/utils";
 import {
     Plus,
@@ -1554,11 +1555,12 @@ export default function VendorsPage() {
         return () => window.removeEventListener('resize', checkCompact);
     }, []);
 
+    const { user } = useAuthStore();
+
     useEffect(() => {
         fetchVendors();
     }, [user?.selectedVendorId]);
 
-    const { user } = useAuthStore();
     const fetchVendors = async () => {
         try {
             const response = await fetch('/api/vendors');

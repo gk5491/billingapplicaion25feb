@@ -1944,6 +1944,8 @@ export default function CustomersPage() {
     }
   };
 
+  const { user } = useAuthStore();
+
   useEffect(() => {
     fetchCustomers();
   }, [user?.selectedCustomerId]);
